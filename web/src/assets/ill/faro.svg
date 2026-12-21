@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -680 520 720" ><defs>
+<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a22"/><stop offset="1" stop-color="#020608"/></linearGradient>
+<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030305"/><stop offset="1" stop-color="#0a1d26"/></linearGradient>
+<linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#0077A0"/></linearGradient>
+<linearGradient id="scrM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3DB0"/><stop offset="1" stop-color="#B5006C"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3d48"/><stop offset="1" stop-color="#1a1b22"/></linearGradient>
+<radialGradient id="glowC"><stop offset="0" stop-color="#00E5FF" stop-opacity=".9"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowM"><stop offset="0" stop-color="#FF0099" stop-opacity=".9"/><stop offset="1" stop-color="#FF0099" stop-opacity="0"/></radialGradient>
+</defs><g transform="translate(0 0) scale(1)">
+  <polygon points="0,-520 -1400,-760 -1400,-300" fill="url(#beamL)"/>
+  <polygon points="0,-520 1400,-700 1400,-360" fill="url(#beamR)"/>
+  <circle cx="0" cy="-520" r="120" fill="url(#glowC)"/>
+  <ellipse cx="40" cy="8" rx="230" ry="26" fill="#000" opacity=".55"/>
+  <path d="M-200 10 C-170 -60 -110 -70 -60 -60 L 80 -64 C 150 -70 200 -30 220 10 Z" fill="#14161d"/>
+  <path d="M-200 10 C-170 -60 -110 -70 -60 -60 L -40 -60 C -90 -40 -140 -10 -150 10 Z" fill="#00E5FF" opacity=".35"/>
+  <polygon points="-70,-60 70,-60 46,-430 -46,-430" fill="#fff"/>
+  <polygon points="-62,-130 62,-130 58,-200 -58,-200" fill="#FF0099"/>
+  <polygon points="-54,-270 54,-270 50,-340 -50,-340" fill="#FF0099"/>
+  <polygon points="0,-60 70,-60 46,-430 0,-430" fill="#000" opacity=".28"/>
+  <rect x="-16" y="-120" width="32" height="60" rx="14" fill="#14161d"/>
+  <rect x="-78" y="-452" width="156" height="22" rx="4" fill="#14161d"/>
+  <rect x="-78" y="-452" width="156" height="4" fill="#00E5FF"/>
+  <rect x="-44" y="-560" width="88" height="108" rx="6" fill="#bdf8ff"/>
+  <rect x="-44" y="-560" width="88" height="108" rx="6" fill="#00E5FF" opacity=".55"/>
+  <rect x="-8" y="-560" width="6" height="108" fill="#14161d"/><rect x="14" y="-560" width="6" height="108" fill="#14161d" opacity=".5"/>
+  <path d="M-62 -560 Q0 -640 62 -560 Z" fill="#FF0099"/>
+  <path d="M0 -560 L62 -560 Q30 -610 0 -603 Z" fill="#000" opacity=".25"/>
+  <rect x="-4" y="-660" width="8" height="50" fill="#FF0099"/>
+</g></svg>

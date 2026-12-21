@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+  text: string;
+  url: string | URL;
+  class?: string;
+  layout?: 'row' | 'col'; // Nueva propiedad para el layout
+}
+
+const { text, url, class: className, layout = 'row' } = Astro.props;
+
+const socialLinks = [
+  { network: 'twitter', label: 'Twitter', icon: 'tabler:brand-x', color: 'hover:text-[#000000]' },
+  { network: 'facebook', label: 'Facebook', icon: 'tabler:brand-facebook', color: 'hover:text-[#1877F2]' },
+  { network: 'linkedin', label: 'LinkedIn', icon: 'tabler:brand-linkedin', color: 'hover:text-[#0A66C2]' },
+  { network: 'whatsapp', label: 'WhatsApp', icon: 'tabler:brand-whatsapp', color: 'hover:text-[#25D366]' },
+  { network: 'mail', label: 'Email', icon: 'tabler:mail', color: 'hover:text-[#EA4335]' },
+];
+
+const containerClasses = layout === 'col' 
+  ? 'flex flex-col items-center space-y-4' 
+  : 'flex items-center space-x-4';
+---
+
+<div class:list={[className, containerClasses]}>
+  <span class="align-super font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">Compartir:</span>
+  
+  <!-- Botones de Redes Sociales -->
+  {socialLinks.map(link => (
+    <button
+      class="transition-colors duration-300"
+      title={`Compartir en ${link.label}`}
+      data-aw-social-share={link.network}
+      data-aw-url={url}
+      data-aw-text={text}
+    >
+      <Icon name={link.icon} class:list={["w-7 h-7 text-gray-400 dark:text-slate-500", link.color]} />
+    </button>
+  ))}
+
+  <!-- Nuevo Botón para Copiar Enlace -->
+  <button
+    id="copy-link-btn"
+    class="transition-colors duration-300 flex items-center gap-2 border border-gray-300 dark:border-slate-600 rounded-full px-3 py-1 text-sm hover:bg-gray-100 dark:hover:bg-slate-700"
+    title="Copiar enlace"
+  >
+    <Icon id="copy-icon" name="tabler:copy" class="w-5 h-5 text-gray-500 dark:text-slate-400" />
+    <span id="copy-text" class="text-gray-600 dark:text-slate-300">Copiar</span>
+  </button>
+</div>
+
+<script>
+  const copyBtn = document.getElementById('copy-link-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const urlToCopy = window.location.href;
+      navigator.clipboard.writeText(urlToCopy).then(() => {
+        // Feedback visual al usuario
+        const icon = document.getElementById('copy-icon');
+        const text = document.getElementById('copy-text');
+        
+        if (icon && text) {
+          const originalIcon = icon.getAttribute('name');
+          icon.setAttribute('name', 'tabler:check');
+          text.textContent = '¡Copiado!';
+
+          setTimeout(() => {
+            if (originalIcon) icon.setAttribute('name', originalIcon);
+            text.textContent = 'Copiar';
+          }, 2000); // Vuelve al estado original después de 2 segundos
+        }
+      }).catch(err => {
+        console.error('Error al copiar el enlace: ', err);
+      });
+    });
+  }
+</script>

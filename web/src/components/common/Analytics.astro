@@ -1,0 +1,34 @@
+---
+import { GoogleAnalytics } from '@astrolib/analytics';
+import { ANALYTICS } from 'astrowind:config';
+
+// Variable que nos dice si estamos en modo desarrollo
+const isDev = import.meta.env.DEV;
+const gaId = ANALYTICS?.vendors?.googleAnalytics?.id;
+---
+
+{gaId ? (
+    <>
+      {/* El componente original de Analytics se mantiene */}
+      <GoogleAnalytics
+        id={String(gaId)}
+        partytown={ANALYTICS?.vendors?.googleAnalytics?.partytown}
+      />
+      
+      {/* Este script solo se ejecuta en modo desarrollo */}
+      {isDev && (
+        <script define:vars={{ gaId }}>
+          console.log(`[MODO DESARROLLO] Google Analytics está HABILITADO con el ID: ${gaId}`);
+        </script>
+      )}
+    </>
+  ) : (
+    // Si no hay ID, también nos avisa en modo desarrollo
+    isDev && (
+      <script>
+        console.log('[MODO DESARROLLO] Google Analytics está DESHABILITADO (no se encontró un ID en la configuración).');
+      </script>
+    )
+  )
+}
+

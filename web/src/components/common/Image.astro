@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { findImage } from '~/utils/images';
+import {
+  getImagesOptimized,
+  astroAssetsOptimizer,
+  unpicOptimizer,
+  isUnpicCompatible,
+  type ImageProps,
+} from '~/utils/images-optimization';
+
+// Se añade la propiedad 'caption' y se permite pasar una clase al contenedor <figure>
+export interface Props extends ImageProps {
+  caption?: string;
+  class?: string;
+}
+
+type ImageType = {
+  src: string;
+  attributes: HTMLAttributes<'img'>;
+};
+
+const props = Astro.props;
+
+if (props.alt === undefined || props.alt === null) {
+  throw new Error('La propiedad "alt" es obligatoria para el componente de imagen.');
+}
+
+if (typeof props.width === 'string') {
+  props.width = parseInt(props.width);
+}
+
+if (typeof props.height === 'string') {
+  props.height = parseInt(props.height);
+}
+
+if (!props.loading) {
+  props.loading = 'lazy';
+}
+
+if (!props.decoding) {
+  props.decoding = 'async';
+}
+
+const _image = await findImage(props.src);
+
+let image: ImageType | undefined = undefined;
+
+if (
+  typeof _image === 'string' &&
+  (_image.startsWith('http://') || _image.startsWith('https://')) &&
+  isUnpicCompatible(_image)
+) {
+  image = await getImagesOptimized(_image, props, unpicOptimizer);
+} else if (_image) {
+  image = await getImagesOptimized(_image, props, astroAssetsOptimizer);
+}
+---
+
+{
+  !image ? (
+    <Fragment />
+  ) : (
+    // Se envuelve la imagen en una etiqueta <figure> para mejorar la semántica
+    <figure class:list={['relative', props.class]}>
+      <img
+        src={image.src}
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+        {...image.attributes}
+        class:list={[
+          'bg-gray-200 dark:bg-slate-700', // Color de fondo como placeholder
+          'opacity-0 transition-opacity duration-500', // Clases para el efecto fade-in
+          image.attributes.class, // Mantiene las clases originales del optimizador
+        ]}
+        //Pequeño script en línea para activar el efecto fade-in cuando la imagen ha cargado
+        onload="this.classList.remove('opacity-0')"
+      />
+      {/* Se añade la leyenda (caption) si se proporciona */}
+      {props.caption && (
+        <figcaption class="mt-2 text-sm text-center text-gray-600 dark:text-slate-400">
+          {props.caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}

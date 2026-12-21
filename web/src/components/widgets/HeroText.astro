@@ -1,0 +1,70 @@
+---
+import type { CallToAction } from '~/types';
+import Button from '~/components/ui/Button.astro';
+import { twMerge } from 'tailwind-merge';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  actions?: string | CallToAction[];
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  actions = await Astro.slots.render('actions'),
+} = Astro.props;
+---
+
+<section class="relative md:-mt-[76px] not-prose">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <slot name="bg" />
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
+    <div class="py-16 md:py-24 lg:py-32 grid lg:grid-cols-2 lg:gap-16 items-center">
+      
+      {/* Columna de Texto */}
+      <div class="text-center lg:text-left">
+        {tagline && (
+          <p
+            class="text-base text-secondary font-bold tracking-wide uppercase"
+            set:html={tagline}
+          />
+        )}
+        {title && (
+          <div
+            class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-gray-900 dark:text-white"
+          >
+            <slot name="title" />
+          </div>
+        )}
+        <div class="max-w-3xl mx-auto lg:mx-0">
+          {subtitle && (
+            <p
+              class="text-xl text-muted mt-6 dark:text-slate-300"
+              set:html={subtitle}
+            />
+          )}
+          <div
+            class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row gap-4 mt-8 lg:mx-0 justify-center lg:justify-start"
+          >
+            {Array.isArray(actions) && actions.map(action => (
+              <div class="flex w-full sm:w-auto">
+                <Button variant="primary" {...action} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Columna de Imagen */}
+      <div class="hidden lg:block">
+        <slot name="image" />
+      </div>
+
+    </div>
+  </div>
+</section>

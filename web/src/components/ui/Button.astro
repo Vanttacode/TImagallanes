@@ -1,0 +1,74 @@
+---
+import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
+import type { CallToAction as Props } from '~/types';
+
+// Se añaden las nuevas propiedades 'size' y 'isLoading'
+export interface PropsExtended extends Props {
+  size?: 'sm' | 'md' | 'lg';
+  isLoading?: boolean;
+}
+
+const {
+  variant = 'secondary',
+  target,
+  text = await Astro.slots.render('default'),
+  icon = '',
+  class: className = '',
+  type,
+  size = 'md', // Tamaño por defecto: mediano
+  isLoading = false, // Por defecto no está cargando
+  ...rest
+} = Astro.props as PropsExtended;
+
+// Clases base para todos los botones
+const baseClasses = 'btn inline-flex items-center justify-center font-semibold text-center rounded-lg shadow-md transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900';
+
+// Estilos para los diferentes colores
+const variantClasses = {
+  primary: 'btn-primary text-white focus:ring-green-500 hover:shadow-lg hover:-translate-y-0.5',
+  secondary: 'btn-secondary text-gray-800 dark:text-white focus:ring-gray-400 hover:shadow-lg hover:-translate-y-0.5',
+  tertiary: 'btn-tertiary focus:ring-gray-400 hover:shadow-lg hover:-translate-y-0.5',
+  link: 'text-green-500 dark:text-green-400 underline-offset-4 hover:underline',
+};
+
+// Estilos para los diferentes tamaños
+const sizeClasses = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg',
+};
+
+const finalClasses = twMerge(
+  baseClasses, 
+  variantClasses[variant], 
+  sizeClasses[size], 
+  isLoading ? 'cursor-not-allowed' : '', // Deshabilita el cursor si está cargando
+  className
+);
+
+const iconSize = size === 'sm' ? 'w-4 h-4' : 'w-5 h-5';
+---
+
+{type === 'button' || type === 'submit' || type === 'reset' ? (
+  <button type={type} class={finalClasses} disabled={isLoading} {...rest}>
+    {isLoading ? (
+      // SPINNER DE CARGA
+      <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    ) : (
+      // CONTENIDO NORMAL DEL BOTÓN
+      <>
+        {icon && <Icon name={icon} class:list={[iconSize, 'mr-2 -ml-1 rtl:ml-2 rtl:-mr-1']} />}
+        <Fragment set:html={text} />
+      </>
+    )}
+  </button>
+) : (
+  <a class={finalClasses} {...(target ? { target: target, rel: 'noopener noreferrer' } : {})} {...rest}>
+    {icon && <Icon name={icon} class:list={[iconSize, 'mr-2 -ml-1 rtl:ml-2 rtl:-mr-1']} />}
+    <Fragment set:html={text} />
+  </a>
+)}

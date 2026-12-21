@@ -1,0 +1,171 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { twMerge } from 'tailwind-merge';
+import type { Pricing as Props, Price } from '~/types';
+
+export interface PriceExtended extends Price {
+  priceAnnually?: number | string;
+  periodAnnually?: string;
+  savePercent?: number;
+}
+
+export interface PricingProps extends Props {
+  prices?: Array<PriceExtended>;
+}
+
+const {
+  title = '',
+  subtitle = '',
+  tagline = '',
+  prices = [],
+  ...rest
+} = Astro.props as PricingProps;
+
+const pricingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  'name': title,
+  'description': subtitle,
+  'offers': prices.map((price) => ({
+    '@type': 'Offer',
+    'name': price.title,
+    'price': typeof price.price === 'number' ? price.price : 0,
+    'priceCurrency': 'CLP',
+    'description': price.subtitle,
+  })),
+};
+---
+
+<WidgetWrapper {...rest} containerClass={`max-w-7xl mx-auto ${rest.classes?.container ?? ''}`}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+
+  <div id="billing-toggle" class="flex justify-center items-center gap-4 mb-10">
+    <span class="font-semibold text-gray-800 dark:text-slate-200">Mensual</span>
+    <label class="relative inline-flex items-center cursor-pointer">
+      <input type="checkbox" value="" class="sr-only peer">
+      <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-secondary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+    </label>
+    <span class="font-semibold text-gray-800 dark:text-slate-200">Anual <span id="save-badge" class="bg-secondary/10 text-secondary text-xs font-medium ml-2 px-2.5 py-0.5 rounded-full transition-opacity opacity-0"></span></span>
+  </div>
+
+  <div class="flex items-stretch justify-center">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        prices && prices.map(({ title, subtitle, price, priceAnnually, period, items, callToAction, hasRibbon = false, ribbonTitle, savePercent }) => (
+          <div class={twMerge(
+            'relative flex flex-col rounded-lg shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden',
+            // --- INICIO DE LA CORRECCIÓN DE ESTILOS ---
+            'bg-white dark:bg-gray-900', // Fondo neutro para modo oscuro
+            hasRibbon ? 'border-2 border-secondary lg:scale-105' : 'border border-gray-200 dark:border-gray-700'
+            // --- FIN DE LA CORRECCIÓN DE ESTILOS ---
+          )}>
+            {hasRibbon && ribbonTitle && (
+              // --- CINTA "POPULAR" ROJA Y ANIMADA ---
+              <div class="absolute top-0 right-0 w-32 h-32" style="overflow: hidden;">
+                <div class="absolute transform rotate-45 bg-red-600 text-center text-white font-semibold py-1 right-[-35px] top-[32px] w-[170px] shadow-lg animate-pulse">
+                  {ribbonTitle}
+                </div>
+              </div>
+            )}
+            
+            <div class="p-8 flex flex-col flex-grow">
+              <h3 class="text-center text-xl font-semibold uppercase leading-6 tracking-wider mb-2 text-gray-800 dark:text-white">{title}</h3>
+              <p class="text-center font-light sm:text-lg text-gray-600 dark:text-slate-400 h-12">{subtitle}</p>
+              <div class="my-8 text-center">
+                <div class="flex items-center justify-center text-gray-800 dark:text-white">
+                  <span class="price-symbol text-5xl">{typeof price === 'number' ? '$' : ''}</span>
+                  <span class="price-value text-6xl font-extrabold">{typeof price === 'number' ? new Intl.NumberFormat('es-CL').format(price) : price}</span>
+                </div>
+                <span class="period-value text-base leading-6 lowercase text-gray-600 dark:text-slate-400">{period}</span>
+                <span class="save-percent hidden text-sm font-bold text-secondary mt-2">{`Ahorra un ${savePercent}%`}</span>
+              </div>
+              <ul class="my-8 space-y-3 text-left text-gray-600 dark:text-slate-300 flex-grow">
+                {items && items.map(({ description }) => (
+                  <li class="flex items-start">
+                    <Icon name="tabler:check" class="w-5 h-5 mr-2 mt-1 text-secondary shrink-0" />
+                    <span set:html={description} />
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-8 pt-0">
+                {callToAction && <Button {...(hasRibbon ? { variant: 'primary' } : { variant: 'secondary' })} {...callToAction} class="w-full" />}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</WidgetWrapper>
+
+<script define:vars={{ prices }}>
+  // --- INICIO DE LA CORRECCIÓN DEL SCRIPT ---
+  // Toda la lógica ahora se ejecuta en 'astro:page-load' para asegurar que funcione siempre.
+  document.addEventListener('astro:page-load', () => {
+    const toggle = document.querySelector('#billing-toggle input');
+    const saveBadge = document.getElementById('save-badge');
+    const priceSymbols = document.querySelectorAll('.price-symbol');
+    const priceCards = document.querySelectorAll('.price-value');
+    const periodLabels = document.querySelectorAll('.period-value');
+    const saveLabels = document.querySelectorAll('.save-percent');
+
+    if (!toggle || priceCards.length === 0) return;
+    
+    function updatePrices(isAnnual) {
+      priceCards.forEach((card, index) => {
+        const priceData = prices[index];
+        const newPrice = isAnnual ? priceData.priceAnnually : priceData.price;
+        
+        if (typeof newPrice === 'number') {
+          priceSymbols[index].textContent = '$';
+          card.textContent = new Intl.NumberFormat('es-CL').format(newPrice);
+        } else {
+          priceSymbols[index].textContent = '';
+          card.textContent = newPrice;
+        }
+      });
+
+      periodLabels.forEach((label, index) => {
+        label.textContent = isAnnual ? (prices[index].periodAnnually || 'por año') : prices[index].period;
+      });
+
+      saveLabels.forEach((label, index) => {
+        if (isAnnual && prices[index].savePercent) {
+          label.classList.remove('hidden');
+        } else {
+          label.classList.add('hidden');
+        }
+      });
+
+      if (saveBadge) {
+        const highestSave = Math.max(...prices.map(p => p.savePercent || 0));
+        if (isAnnual && highestSave > 0) {
+          saveBadge.textContent = `Ahorra hasta ${highestSave}%`;
+          saveBadge.classList.remove('opacity-0');
+        } else {
+          saveBadge.classList.add('opacity-0');
+        }
+      }
+    }
+
+    toggle.addEventListener('change', (e) => {
+      const isChecked = (e.target as HTMLInputElement).checked;
+      localStorage.setItem('billingCycle', isChecked ? 'annually' : 'monthly');
+      updatePrices(isChecked);
+    });
+
+    // Cargar preferencia del usuario al iniciar
+    const savedPreference = localStorage.getItem('billingCycle');
+    if (savedPreference === 'annually') {
+      (toggle as HTMLInputElement).checked = true;
+    }
+    // Se llama a updatePrices después de establecer el estado del toggle
+    updatePrices((toggle as HTMLInputElement).checked);
+  });
+  // --- FIN DE LA CORRECCIÓN DEL SCRIPT ---
+</script>
+
+<script type="application/ld+json" set:html={JSON.stringify(pricingSchema, null, 2)} />

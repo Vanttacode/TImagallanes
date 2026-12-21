@@ -1,0 +1,77 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Image from '~/components/common/Image.astro';
+import type { Faqs as Props, Item } from '~/types';
+import { Icon } from 'astro-icon/components';
+
+// Se añade la prop 'image' para el layout dividido
+export interface FaqsProps extends Props {
+  image?: {
+    src: string;
+    alt: string;
+  };
+}
+
+const {
+  title = '',
+  subtitle = '',
+  tagline = '',
+  items = [],
+  image,
+  ...rest
+} = Astro.props as FaqsProps;
+
+// --- Lógica para generar el Schema de FAQ para Google ---
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': items.map((item: Item) => ({
+    '@type': 'Question',
+    'name': item.title,
+    'acceptedAnswer': {
+      '@type': 'Answer',
+      'text': `<p>${item.description}</p>`, // Se envuelve en <p> para formato correcto
+    },
+  })),
+};
+---
+
+<WidgetWrapper {...rest} containerClass={`max-w-7xl mx-auto ${rest.classes?.container ?? ''}`}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+
+  <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+    
+    {/* Columna de la Imagen (solo se muestra si se proporciona) */}
+    {image && (
+      <div class="hidden md:block">
+        <Image 
+          src={image.src}
+          alt={image.alt}
+          class="rounded-lg shadow-lg"
+          width={500}
+          height={600}
+        />
+      </div>
+    )}
+
+    {/* Columna del Acordeón */}
+    <div class="space-y-4" class:list={[{'md:col-start-1 md:row-start-1': image}]}>
+      {items.map((item) => (
+        <details class="group border border-gray-200 dark:border-slate-700 rounded-lg bg-gray-50 dark:bg-slate-800/50 p-1">
+          <summary class="flex items-center justify-between p-4 cursor-pointer">
+            <h3 class="font-semibold text-gray-800 dark:text-slate-200">{item.title}</h3>
+            <Icon name="tabler:chevron-down" class="w-6 h-6 text-gray-500 transition-transform duration-300 group-open:rotate-180" />
+          </summary>
+          <div class="px-4 pb-4 text-muted dark:text-slate-400">
+            <p set:html={item.description} />
+          </div>
+        </details>
+      ))}
+    </div>
+
+  </div>
+</WidgetWrapper>
+
+<!-- Se inyecta el script de Structured Data para SEO -->
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema, null, 2)} />

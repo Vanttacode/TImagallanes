@@ -1,0 +1,83 @@
+---
+import type { Stats as Props } from '~/types';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  stats = [],
+  ...rest
+} = Astro.props;
+---
+
+<WidgetWrapper {...rest} containerClass={`max-w-7xl mx-auto ${rest.classes?.container ?? ''}`}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+    {
+      stats && stats.map(({ amount, title: statTitle, icon }) => (
+        <div class="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          {icon && (
+            <div class="flex items-center justify-center mx-auto mb-4 text-secondary">
+              <Icon name={icon} class="w-12 h-12" />
+            </div>
+          )}
+          {amount && (
+            <div 
+              class="font-heading text-secondary text-5xl font-extrabold dark:text-white lg:text-6xl"
+              data-count-to={String(amount).replace(/[^0-9.]/g, '')}
+            >
+              0
+            </div>
+          )}
+          {statTitle && (
+            <div class="mt-2 text-sm font-medium uppercase tracking-widest text-gray-800 dark:text-slate-400 lg:text-base">
+              {statTitle}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</WidgetWrapper>
+
+<script>
+  // Script para la animación de contador
+  document.addEventListener('astro:page-load', () => {
+    const counters = document.querySelectorAll('[data-count-to]');
+    
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target as HTMLElement;
+          const targetValue = parseFloat(counter.dataset.countTo || '0');
+          const duration = 1500; // Duración de la animación en ms
+          let start = 0;
+          const stepTime = Math.abs(Math.floor(duration / targetValue));
+
+          const timer = setInterval(() => {
+            start += 1;
+            counter.textContent = String(start);
+            if (start === targetValue) {
+              clearInterval(timer);
+              const originalAmount = counter.dataset.countTo || '';
+              const suffix = originalAmount.replace(/[0-9.]/g, '');
+              counter.textContent = new Intl.NumberFormat('es-CL').format(targetValue) + suffix;
+            }
+          }, stepTime);
+
+          observer.unobserve(counter); // Animar solo una vez
+        }
+      });
+    }, {
+      threshold: 0.7,
+    });
+
+    counters.forEach(counter => {
+      observer.observe(counter);
+    });
+  });
+</script>

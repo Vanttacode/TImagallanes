@@ -1,0 +1,16 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/ti/Header.astro';
+import Footer from '~/components/ti/Footer.astro';
+import type { MetaData } from '~/types';
+export interface Props {
+  metadata?: MetaData;
+}
+const { metadata } = Astro.props;
+---
+
+<Layout metadata={metadata}>
+  <Header />
+  <main id="contenido"><slot /></main>
+  <Footer />
+</Layout>

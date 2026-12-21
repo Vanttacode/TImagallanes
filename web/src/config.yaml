@@ -1,0 +1,66 @@
+site:
+  name: TI Magallanes
+  site: 'https://ti-magallanes.vercel.app'
+  base: '/'
+  trailingSlash: false
+  googleSiteVerificationId: '' # Poner tu ID si corresponde
+
+# Default SEO metadata
+metadata:
+  title:
+    default: TI Magallanes — Soporte TI para empresas en Punta Arenas
+    template: '%s — TI Magallanes'
+  description: "Tu departamento de TI sin contratar uno. Planes mensuales en UF con visita de mantención, monitoreo remoto y soporte para PCs, celulares, impresoras y equipos especiales en Punta Arenas. Convenio Vecino para negocios de barrio desde 1,2 UF."
+  robots:
+    index: false # dominio temporal: cambiar a true al conectar el dominio definitivo
+    follow: true
+  openGraph:
+    site_name: TI Magallanes
+    images:
+      - url: '~/assets/images/og.jpg' # cambiar a tu imagen de OG
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    handle: '@ti.magallanes'
+    site: '@ti.magallanes'
+    cardType: summary_large_image
+
+i18n:
+  language: es
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false # deshabilitado, opcional
+    postsPerPage: 6
+    post:
+      isEnabled: false
+      permalink: '/%slug%'
+      robots:
+        index: true
+    list:
+      isEnabled: false
+      pathname: 'noticias'
+      robots:
+        index: true
+    category:
+      isEnabled: false
+      pathname: 'categoria'
+      robots:
+        index: true
+    tag:
+      isEnabled: false
+      pathname: 'tag'
+      robots:
+        index: false
+    isRelatedPostsEnabled: false
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: '' # tu ID de GA si corresponde
+
+ui:
+  theme: 'dark:only' # sigue el tema del usuario (claro/oscuro)

@@ -1,0 +1,59 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import type { CallToAction as CallToActionType, Widget } from '~/types';
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+
+// Se restauran las 'actions' para que el componente vuelva a aceptar botones
+interface Props extends Widget {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  actions?: string | CallToActionType[];
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline = await Astro.slots.render('tagline'),
+  actions = await Astro.slots.render('actions'),
+  ...rest
+} = Astro.props as Props;
+---
+
+<WidgetWrapper {...rest}>
+  {/* El contenedor principal ahora es una rejilla responsive */}
+  <div class="grid md:grid-cols-2 gap-8 items-center">
+    
+    <!-- Columna de Texto -->
+    <div class="md:text-left">
+      <Headline
+        title={title}
+        subtitle={subtitle}
+        tagline={tagline}
+        align="left"
+        classes={{
+          container: 'mb-0 md:mb-0',
+          title: 'text-3xl md:text-4xl',
+          subtitle: 'max-w-none'
+        }}
+      />
+    </div>
+    
+    <!-- Columna de Botones -->
+    {actions && (
+      <div class="flex flex-col sm:flex-row sm:justify-center md:justify-end gap-4">
+        {Array.isArray(actions) ? (
+          actions.map((action) => (
+            <div class="flex w-full sm:w-auto">
+              <Button {...(action || {})} class="w-full" />
+            </div>
+          ))
+        ) : (
+          <div class="prose dark:prose-invert" set:html={actions} />
+        )}
+      </div>
+    )}
+  </div>
+</WidgetWrapper>
+

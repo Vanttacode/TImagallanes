@@ -1,0 +1,29 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/ti/Hero.astro';
+import Costo from '~/components/ti/Costo.astro';
+import Planes from '~/components/ti/Planes.astro';
+import Vecino from '~/components/ti/Vecino.astro';
+import Servicios from '~/components/ti/Servicios.astro';
+import Monitoreo from '~/components/ti/Monitoreo.astro';
+import Proceso from '~/components/ti/Proceso.astro';
+import FAQ from '~/components/ti/FAQ.astro';
+import Contacto from '~/components/ti/Contacto.astro';
+
+const metadata = {
+  title: 'TI Magallanes — Soporte TI para empresas en Punta Arenas',
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero />
+  <Costo />
+  <Planes />
+  <Vecino />
+  <Servicios />
+  <Monitoreo />
+  <Proceso />
+  <FAQ />
+  <Contacto />
+</Layout>

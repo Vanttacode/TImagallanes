@@ -1,0 +1,96 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SITE } from 'astrowind:config';
+import Logo from '~/components/Logo.astro'; // Se importa el componente del logo
+import type { Footer as Props } from '~/types';
+
+const { socialLinks = [], secondaryLinks = [], links = [], footNote = '' } = Astro.props;
+---
+
+<footer class="relative border-t border-gray-200 dark:border-slate-800 not-prose">
+  <div class="dark:bg-dark absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-slate-300">
+    <div class="grid grid-cols-4 md:grid-cols-12 gap-y-8 gap-x-12 py-8 md:py-12">
+      
+      {/* Columna de Marca y Newsletter */}
+      <div class="col-span-4 md:col-span-12 lg:col-span-4">
+        <div class="mb-4">
+          <Logo />
+        </div>
+        <div class="text-sm text-muted mb-6">
+          Soluciones digitales para hacer crecer tu negocio en la Región de Magallanes.
+        </div>
+        {/* Formulario de Suscripción */}
+        <form class="w-full max-w-sm">
+          <label for="newsletter-email" class="font-semibold mb-2 block">Suscríbete a nuestro boletín</label>
+          <div class="flex">
+            <input 
+              type="email" 
+              id="newsletter-email" 
+              placeholder="Tu email" 
+              class="flex-grow w-full py-2 px-3 rounded-l-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+            <button 
+              type="submit" 
+              class="bg-green-500 text-black font-bold py-2 px-4 rounded-r-md hover:bg-green-600 transition-colors"
+              aria-label="Suscribirse"
+            >
+              <Icon name="tabler:arrow-right" class="w-5 h-5" />
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Columnas de Enlaces */}
+      {links.map(({ title, links }) => (
+        <div class="col-span-2 md:col-span-4 lg:col-span-2">
+          <div class="dark:text-gray-300 font-medium mb-2">{title}</div>
+          {links && Array.isArray(links) && links.length > 0 && (
+            <ul class="text-sm">
+              {links.map(({ text, href, ariaLabel }) => (
+                <li class="mb-2">
+                  <a class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out" href={href} aria-label={ariaLabel}>
+                    <Fragment set:html={text} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+
+    {/* Barra Inferior del Footer */}
+    <div class="md:flex md:items-center md:justify-between py-6 md:py-8 border-t border-gray-200 dark:border-slate-800">
+      {/* Iconos de Redes Sociales */}
+      {socialLinks?.length ? (
+        <ul class="flex mb-4 md:order-1 md:ml-4 md:mb-0">
+          {socialLinks.map(({ ariaLabel, href, icon }) => (
+            <li>
+              <a class="flex justify-center items-center text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-green-500 dark:hover:text-green-400 rounded-full text-sm p-2.5"
+                 aria-label={ariaLabel} href={href}>
+                {icon && <Icon name={icon} class="w-5 h-5" />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : ''}
+
+      {/* Footnote y Links Secundarios */}
+      <div class="text-sm text-muted">
+        <Fragment set:html={footNote} />
+        {secondaryLinks.map(({ text, href }, index) => (
+          <>
+            <span class="px-1">·</span>
+            <a class="hover:underline" href={href} set:html={text} />
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+  
+  {/* Botón "Volver Arriba" */}
+  <a id="back-to-top" href="#" class="fixed bottom-5 right-5 w-12 h-12 rounded-full bg-green-500 text-black flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors z-50" aria-label="Volver arriba">
+    <Icon name="tabler:arrow-up" class="w-6 h-6" />
+  </a>
+</footer>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-170 -340 340 360" ><defs>
+<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a22"/><stop offset="1" stop-color="#020608"/></linearGradient>
+<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030305"/><stop offset="1" stop-color="#0a1d26"/></linearGradient>
+<linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#0077A0"/></linearGradient>
+<linearGradient id="scrM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3DB0"/><stop offset="1" stop-color="#B5006C"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3d48"/><stop offset="1" stop-color="#1a1b22"/></linearGradient>
+<radialGradient id="glowC"><stop offset="0" stop-color="#00E5FF" stop-opacity=".9"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowM"><stop offset="0" stop-color="#FF0099" stop-opacity=".9"/><stop offset="1" stop-color="#FF0099" stop-opacity="0"/></radialGradient>
+</defs><g transform="translate(0 0) scale(1)">
+  <ellipse cx="10" cy="6" rx="160" ry="16" fill="#000" opacity=".35"/>
+  <path d="M-110 0 L-80 -260 L80 -260 L110 0Z" fill="#22242d"/><rect x="-66" y="-240" width="132" height="90" rx="8" fill="url(#scr)"/>
+  <rect x="-60" y="-130" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="-16" y="-130" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="28" y="-130" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="-60" y="-94" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="-16" y="-94" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="28" y="-94" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="-60" y="-58" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="-16" y="-58" width="32" height="24" rx="6" fill="#9aa0ae"/><rect x="28" y="-58" width="32" height="24" rx="6" fill="#FF0099"/>
+  <rect x="-50" y="-330" width="100" height="80" fill="#fff"/><rect x="-40" y="-316" width="60" height="6" fill="#c9d3d8"/><rect x="-40" y="-302" width="40" height="6" fill="#c9d3d8"/>
+</g></svg>

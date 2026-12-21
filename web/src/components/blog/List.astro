@@ -1,0 +1,36 @@
+---
+import Item from '~/components/blog/ListItem.astro';
+import type { Post } from '~/types';
+
+export interface Props {
+  posts: Array<Post>;
+}
+
+const { posts } = Astro.props;
+---
+
+{posts && posts.length > 0 ? (
+  <div class="relative">
+    {/* La línea vertical de la timeline */}
+    <div class="absolute left-4 md:left-5 top-0 h-full w-px bg-gray-300 dark:bg-slate-700"></div>
+
+    <ul>
+      {posts.map((post) => (
+        <li class="mb-12 md:mb-20 relative pl-12 md:pl-14">
+          {/* El círculo en la timeline */}
+          <div class="absolute left-0 top-2 flex items-center justify-center w-8 h-8 md:w-10 md:h-10 bg-green-500 rounded-full">
+            <div class="w-2 h-2 bg-white rounded-full"></div>
+          </div>
+          <Item post={post} />
+        </li>
+      ))}
+    </ul>
+  </div>
+) : (
+  <div class="text-center py-16 px-6 bg-gray-100 dark:bg-slate-800 rounded-lg">
+    <h3 class="text-2xl font-bold mb-2">Aún no hemos publicado nada</h3>
+    <p class="text-muted dark:text-slate-400">Estamos trabajando en contenido increíble para ti. ¡Vuelve pronto!</p>
+  </div>
+)}
+
+

@@ -1,0 +1,89 @@
+---
+import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
+
+// Se añaden las nuevas propiedades 'variant' y 'isDismissible'
+export interface Props {
+  icon?: string;
+  title?: string;
+  description?: string;
+  variant?: 'info' | 'success' | 'warning' | 'danger';
+  isDismissible?: boolean;
+}
+
+const {
+  icon,
+  title = await Astro.slots.render('title'),
+  description = await Astro.slots.render('description'),
+  variant = 'info', // Variante por defecto
+  isDismissible = false, // Por defecto, no se puede cerrar
+} = Astro.props;
+
+// Se definen los estilos para cada variante
+const variantClasses = {
+  info: {
+    container: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-800',
+    icon: 'text-blue-600 dark:text-blue-400',
+    title: 'text-blue-800 dark:text-blue-200',
+    description: 'text-blue-700 dark:text-blue-300',
+  },
+  success: {
+    container: 'bg-green-100 dark:bg-green-900/30 border-green-300 dark:border-green-800',
+    icon: 'text-green-600 dark:text-green-400',
+    title: 'text-green-800 dark:text-green-200',
+    description: 'text-green-700 dark:text-green-300',
+  },
+  warning: {
+    container: 'bg-yellow-100 dark:bg-yellow-900/30 border-yellow-300 dark:border-yellow-800',
+    icon: 'text-yellow-600 dark:text-yellow-400',
+    title: 'text-yellow-800 dark:text-yellow-200',
+    description: 'text-yellow-700 dark:text-yellow-300',
+  },
+  danger: {
+    container: 'bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-800',
+    icon: 'text-red-600 dark:text-red-400',
+    title: 'text-red-800 dark:text-red-200',
+    description: 'text-red-700 dark:text-red-300',
+  },
+};
+
+const styles = variantClasses[variant];
+
+// Se elige un ícono por defecto según la variante, si no se proporciona uno
+const defaultIcon = {
+  info: 'tabler:info-circle',
+  success: 'tabler:circle-check',
+  warning: 'tabler:alert-triangle',
+  danger: 'tabler:alert-circle',
+};
+---
+
+<section id="note-widget" class={twMerge('not-prose border-l-4 p-4', styles.container)}>
+  <div class="flex items-start">
+    <div class="flex-shrink-0">
+      <Icon name={icon || defaultIcon[variant]} class={twMerge('w-6 h-6', styles.icon)} />
+    </div>
+    <div class="ml-3">
+      {title && <h3 class={twMerge('text-lg font-bold', styles.title)} set:html={title} />}
+      {description && <div class={twMerge('mt-2 text-sm', styles.description)} set:html={description} />}
+    </div>
+    {isDismissible && (
+      <div class="ml-auto pl-3">
+        <button id="close-note-btn" class="-mx-1.5 -my-1.5 p-1.5 rounded-lg focus:outline-none focus:ring-2" aria-label="Cerrar nota">
+          <Icon name="tabler:x" class={twMerge('w-5 h-5', styles.icon)} />
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+
+{isDismissible && (
+  <script>
+    const noteWidget = document.getElementById('note-widget');
+    const closeBtn = document.getElementById('close-note-btn');
+
+    closeBtn?.addEventListener('click', () => {
+      noteWidget?.classList.add('hidden');
+    });
+  </script>
+)}

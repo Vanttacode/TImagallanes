@@ -1,0 +1,117 @@
+---
+import merge from 'lodash.merge';
+import { AstroSeo } from '@astrolib/seo';
+import type { Props as AstroSeoProps } from '@astrolib/seo';
+
+import { SITE, METADATA, I18N } from 'astrowind:config';
+import type { MetaData } from '~/types';
+import { getCanonical } from '~/utils/permalinks';
+import { adaptOpenGraphImages } from '~/utils/images';
+
+// Se añaden nuevas props para controlar los datos estructurados
+export interface Props extends MetaData {
+  dontUseTitleTemplate?: boolean;
+  schemaType?: 'WebPage' | 'Article';
+  publishDate?: Date;
+}
+
+const {
+  title,
+  ignoreTitleTemplate = false,
+  canonical = String(getCanonical(String(Astro.url.pathname))),
+  robots = {},
+  description,
+  openGraph = {},
+  twitter = {},
+  // Se reciben las nuevas props
+  schemaType = 'WebPage',
+  publishDate,
+} = Astro.props;
+
+const seoProps: AstroSeoProps = merge(
+  // ... (toda la lógica de merge original se mantiene intacta)
+  {
+    title: '',
+    titleTemplate: '%s',
+    canonical: canonical,
+    noindex: true,
+    nofollow: true,
+    description: undefined,
+    openGraph: {
+      url: canonical,
+      site_name: SITE?.name,
+      images: [],
+      locale: I18N?.language || 'en',
+      type: 'website',
+    },
+    twitter: {
+      cardType: openGraph?.images?.length ? 'summary_large_image' : 'summary',
+    },
+  },
+  {
+    title: METADATA?.title?.default,
+    titleTemplate: METADATA?.title?.template,
+    noindex: typeof METADATA?.robots?.index !== 'undefined' ? !METADATA.robots.index : undefined,
+    nofollow: typeof METADATA?.robots?.follow !== 'undefined' ? !METADATA.robots.follow : undefined,
+    description: METADATA?.description,
+    openGraph: METADATA?.openGraph,
+    twitter: METADATA?.twitter,
+  },
+  {
+    title: title,
+    titleTemplate: ignoreTitleTemplate ? '%s' : undefined,
+    canonical: canonical,
+    noindex: typeof robots?.index !== 'undefined' ? !robots.index : undefined,
+    nofollow: typeof robots?.follow !== 'undefined' ? !robots.follow : undefined,
+    description: description,
+    openGraph: { url: canonical, ...openGraph },
+    twitter: twitter,
+  }
+);
+
+// --- Lógica para generar Structured Data (JSON-LD) ---
+let structuredData;
+
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  'name': seoProps.title,
+  'description': seoProps.description,
+  'url': seoProps.canonical,
+  'publisher': {
+    '@type': 'Organization',
+    'name': SITE.name,
+    'logo': {
+      '@type': 'ImageObject',
+      'url': new URL(METADATA?.openGraph?.images?.[0]?.url || '/favicon.svg', Astro.site).toString(),
+    },
+  },
+};
+
+if (schemaType === 'Article' && publishDate) {
+  structuredData = {
+    ...baseSchema,
+    'headline': seoProps.title,
+    'image': seoProps.openGraph?.images?.map(img => img.url) || [],
+    'datePublished': publishDate.toISOString(),
+    'author': {
+      '@type': 'Person',
+      'name': METADATA?.author || SITE.name,
+    },
+  };
+} else {
+  structuredData = baseSchema;
+}
+---
+
+{/* --- INICIO DE LA CORRECCIÓN --- */}
+{/* Se añade la etiqueta charset="UTF-8" para asegurar la correcta visualización de caracteres especiales como la 'ñ' */}
+<meta charset="UTF-8" />
+{/* --- FIN DE LA CORRECCIÓN --- */}
+
+<!-- El componente de AstroSeo se mantiene, gestionando las metaetiquetas -->
+<AstroSeo {...{ ...seoProps, openGraph: await adaptOpenGraphImages(seoProps?.openGraph, Astro.site) }} />
+
+<!-- Se inyecta el script de Structured Data para Google -->
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+

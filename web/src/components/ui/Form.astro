@@ -1,0 +1,156 @@
+---
+import type { Form as Props } from '~/types';
+import Button from '~/components/ui/Button.astro';
+import { twMerge } from 'tailwind-merge';
+
+// Se extienden las props para incluir las opciones del encabezado
+export interface FormProps extends Props {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  align?: 'center' | 'left';
+}
+
+const { 
+  inputs, 
+  textarea, 
+  disclaimer, 
+  button = 'Enviar Mensaje', 
+  description = '',
+  // Nuevas props para el encabezado
+  title,
+  subtitle,
+  tagline,
+  align = 'center',
+} = Astro.props as FormProps;
+
+const formspreeEndpoint = 'https://formspree.io/f/your_form_id';
+
+// Se definen las clases de alineación para el encabezado
+const headlineContainerClass = align === 'left' ? 'text-left' : 'text-center';
+const accentClass = align === 'left' ? 'mx-0' : 'mx-auto';
+---
+
+{/* SECCIÓN DE ENCABEZADO INTEGRADA */}
+{(title || subtitle || tagline) && (
+  <div class={twMerge('mb-10', headlineContainerClass)}>
+    {tagline && (
+      <p class="text-sm font-bold text-green-500 uppercase tracking-wider mb-2">{tagline}</p>
+    )}
+    {title && (
+      <h2 class="text-3xl md:text-4xl font-bold font-heading">{title}</h2>
+    )}
+    {/* Acento visual */}
+    {title && (
+      <div class={twMerge('flex mt-4', align === 'left' ? 'justify-start' : 'justify-center')}>
+        <div class="w-24 h-1 bg-green-500 rounded-full"></div>
+      </div>
+    )}
+    {subtitle && (
+      <p class="mt-4 text-xl text-muted max-w-2xl", class:list={[align === 'left' ? '' : 'mx-auto']}>{subtitle}</p>
+    )}
+  </div>
+)}
+
+{/* CUERPO DEL FORMULARIO */}
+<form id="contact-form" action={formspreeEndpoint} method="POST">
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+    {inputs && inputs.map(
+      ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', required = false }) => name && (
+        <div class="mb-6">
+          <label for={name} class="block text-sm font-medium mb-1">{label} {required && <span class="text-red-500">*</span>}</label>
+          <input
+            type={type}
+            name={name}
+            id={name}
+            autocomplete={autocomplete}
+            placeholder={placeholder}
+            required={required}
+            class="py-3 px-4 block w-full text-md rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500 transition"
+          />
+          <p class="error-message text-red-500 text-sm mt-1 hidden"></p>
+        </div>
+      )
+    )}
+  </div>
+
+  {textarea && (
+    <div class="mb-6">
+      <label for="textarea" class="block text-sm font-medium mb-1">{textarea.label} {textarea.required && <span class="text-red-500">*</span>}</label>
+      <textarea
+        id="textarea"
+        name={textarea.name ? textarea.name : 'message'}
+        rows={textarea.rows ? textarea.rows : 4}
+        placeholder={textarea.placeholder}
+        required={textarea.required}
+        class="py-3 px-4 block w-full text-md rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500 transition"
+      ></textarea>
+      <p class="error-message text-red-500 text-sm mt-1 hidden"></p>
+    </div>
+  )}
+
+  {disclaimer && (
+    <div class="mb-6 flex items-start">
+      <div class="flex items-center h-5">
+        <input id="disclaimer" name="disclaimer" type="checkbox" required={disclaimer.required} class="focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300 rounded cursor-pointer" />
+      </div>
+      <div class="ml-3 text-sm">
+        <label for="disclaimer" class="text-gray-600 dark:text-gray-400" set:html={disclaimer.label} />
+      </div>
+    </div>
+  )}
+  
+  <div class="mt-10">
+    <Button variant="primary" type="submit" size="lg" class="w-full" id="submit-button">
+      {button}
+    </Button>
+  </div>
+  
+  <div id="form-status" class="mt-4 text-center"></div>
+
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const submitButton = document.getElementById('submit-button') as HTMLButtonElement;
+  const formStatus = document.getElementById('form-status');
+
+  if (form) {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      // Estado de carga
+      submitButton.disabled = true;
+      submitButton.innerHTML = `<svg class="animate-spin h-5 w-5 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+      if(formStatus) formStatus.innerHTML = '';
+      
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+          if(formStatus) formStatus.innerHTML = '<p class="text-green-500">¡Mensaje enviado con éxito! Gracias por contactarnos.</p>';
+          form.reset();
+        } else {
+          throw new Error('Error en el envío');
+        }
+      } catch (error) {
+        if(formStatus) formStatus.innerHTML = '<p class="text-red-500">Hubo un problema al enviar tu mensaje. Por favor, inténtalo de nuevo.</p>';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Enviar Mensaje';
+      }
+    });
+  }
+</script>
+

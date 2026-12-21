@@ -1,0 +1,81 @@
+---
+import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
+import Button from './Button.astro'; // Se importa el componente de botón
+import type { CallToAction } from '~/types';
+
+// Se actualiza la interfaz de 'Item' para incluir el botón y clases personalizadas
+export interface Item {
+  title: string;
+  description?: string;
+  icon?: string;
+  callToAction?: CallToAction;
+  classes?: Record<string, string>;
+}
+
+export interface Props {
+  items?: Array<Item>;
+  columns?: number;
+  classes?: Record<string, string>;
+  layout?: 'side' | 'top';
+  iconBg?: boolean;
+}
+
+const {
+  items = [],
+  columns = 2,
+  classes = {},
+  layout = 'side',
+  iconBg = false,
+} = Astro.props;
+
+// --- Clases de Estilo ---
+
+// Se añaden clases de animación a la tarjeta base
+const cardBaseClass = 'bg-white dark:bg-slate-800 rounded-lg p-6 shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 intersect-once intersect-quarter motion-safe:opacity-0 motion-safe:intersect:animate-fade';
+
+const layoutClasses = {
+  side: {
+    container: 'flex items-start gap-4',
+    textContainer: 'text-left flex-grow', // Se añade flex-grow para que el botón se alinee abajo
+  },
+  top: {
+    container: 'flex flex-col items-center text-center gap-4',
+    textContainer: 'text-center flex-grow', // Se añade flex-grow
+  }
+};
+
+const iconContainerClass = iconBg 
+  ? 'w-12 h-12 rounded-full flex items-center justify-center bg-green-100 dark:bg-green-900/30' 
+  : '';
+---
+
+<div class={twMerge(`grid gap-8 sm:grid-cols-2 md:grid-cols-${columns}`, classes?.container)}>
+  {items.map((item) => (
+    // Se añade flex-col para que el botón se pueda alinear al final
+    <div class={twMerge(cardBaseClass, layoutClasses[layout].container, 'flex-col', item.classes?.panel)}>
+      <div class={twMerge('flex w-full', layout === 'top' ? 'flex-col items-center gap-4' : 'items-start gap-4')}>
+        {item.icon && (
+          <div class={twMerge('shrink-0', iconContainerClass)}>
+            <Icon name={item.icon} class={twMerge('w-8 h-8 text-green-500', classes?.icon, item.classes?.icon)} />
+          </div>
+        )}
+        <div class={layoutClasses[layout].textContainer}>
+          <h3 class={twMerge('font-bold text-xl text-gray-800 dark:text-slate-200', classes?.title, item.classes?.title)}>{item.title}</h3>
+          {item.description && (
+            <p class={twMerge('mt-2 text-gray-600 dark:text-slate-400', classes?.description, item.classes?.description)}>{item.description}</p>
+          )}
+        </div>
+      </div>
+      
+      {/* Se renderiza el botón si existe el 'callToAction' */}
+      {item.callToAction && (
+        <div class="mt-4 pt-4 border-t border-gray-200 dark:border-slate-700 w-full">
+          <Button {...item.callToAction} class="w-full" />
+        </div>
+      )}
+    </div>
+  ))}
+</div>
+
+

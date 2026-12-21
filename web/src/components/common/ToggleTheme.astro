@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+import { UI } from 'astrowind:config';
+
+export interface Props {
+  label?: string;
+  class?: string;
+  iconClass?: string;
+}
+
+const {
+  label = 'Cambiar entre modo claro y oscuro',
+  class: className = 'relative inline-flex items-center p-2.5 rounded-lg focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700',
+  iconClass = 'w-6 h-6',
+} = Astro.props;
+---
+
+{
+  !(UI.theme && UI.theme.endsWith(':only')) && (
+    <button type="button" class={className} aria-label={label} data-aw-toggle-color-scheme>
+      {/* Icono del Sol (Visible en modo claro, se oculta con una animación) */}
+      <Icon 
+        name="tabler:sun" 
+        class:list={[
+          iconClass,
+          'transition-transform duration-500 ease-in-out dark:rotate-90 dark:scale-0'
+        ]} 
+      />
+      {/* Icono de la Luna (Oculto en modo claro, aparece con una animación) */}
+      <Icon 
+        name="tabler:moon" 
+        class:list={[
+          iconClass,
+          'absolute transition-transform duration-500 ease-in-out scale-0 rotate-[-90deg] dark:rotate-0 dark:scale-100'
+        ]} 
+      />
+      <span class="sr-only">{label}</span>
+    </button>
+  )
+}

@@ -1,0 +1,40 @@
+---
+// src/components/widgets/HeroImage.astro
+// Ilustración SVG personalizada para la cabecera.
+---
+<svg class="w-full h-auto" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color: var(--aw-color-secondary); stop-opacity: 0.8" />
+      <stop offset="100%" style="stop-color: var(--aw-color-secondary); stop-opacity: 0.3" />
+    </linearGradient>
+  </defs>
+
+  {/* --- Modo Oscuro: Luces y Efectos --- */}
+  <g class="hidden dark:block">
+    {/* Resplandor */}
+    <rect x="60" y="40" width="80" height="120" rx="5" fill="url(#glow)" filter="url(#blur)" />
+    <filter id="blur">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+    </filter>
+    {/* LEDs */}
+    <circle cx="75" cy="65" r="2" fill="var(--aw-color-secondary)" />
+    <circle cx="75" cy="85" r="2" fill="var(--aw-color-secondary)" />
+    <circle cx="75" cy="105" r="2" fill="var(--aw-color-secondary)" />
+    <circle cx="75" cy="125" r="2" fill="var(--aw-color-secondary)" />
+  </g>
+
+  {/* --- Contorno Principal (Visible en ambos modos) --- */}
+  <g class="text-gray-900 dark:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {/* Carcasa del servidor */}
+    <rect x="60" y="40" width="80" height="120" rx="5" />
+    {/* Bahías del servidor */}
+    <path d="M 60,60 H 140" />
+    <path d="M 60,80 H 140" />
+    <path d="M 60,100 H 140" />
+    <path d="M 60,120 H 140" />
+    <path d="M 60,140 H 140" />
+    {/* Líneas decorativas */}
+    <path d="M 90,40 V 160" />
+  </g>
+</svg>

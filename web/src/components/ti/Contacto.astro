@@ -1,0 +1,68 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SITE_DATA, cfg } from '~/data/site';
+const rangos = ['1 o 2 equipos', '3 o 4 equipos', ...cfg.planes.map((p) => p.equipos), cfg.aMedida.equipos];
+---
+<section class="ct" id="contacto">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="eyebrow dark">Diagnóstico sin costo</span>
+      <h2>Te decimos qué tienes<br />y qué necesitas.</h2>
+      <p class="sub">Vamos a tu empresa o local, revisamos tus equipos y te dejamos un informe con lo urgente. Sin compromiso.</p>
+      <ul class="pts">
+        <li><Icon name="tabler:map-pin" /> {SITE_DATA.ciudad} y alrededores</li>
+        <li><Icon name="tabler:brand-instagram" /> <a href={SITE_DATA.instagram} target="_blank" rel="noopener">{SITE_DATA.handle}</a></li>
+        <li><Icon name="tabler:receipt" /> Facturamos como Molly Inc</li>
+      </ul>
+    </div>
+    <form class="form reveal" id="lead" data-wa={SITE_DATA.whatsapp} data-ig={SITE_DATA.igDm}>
+      <label>Tu nombre<input name="nombre" required autocomplete="name" /></label>
+      <label>Empresa o negocio<input name="empresa" required autocomplete="organization" /></label>
+      <div class="two">
+        <label>Comuna<input name="comuna" value={SITE_DATA.ciudad} /></label>
+        <label>Equipos
+          <select name="equipos">{rangos.map((r) => <option>{r}</option>)}</select>
+        </label>
+      </div>
+      <label>¿Qué te está pasando? (opcional)<textarea name="mensaje" rows="3" placeholder="Ej: la impresora de boletas falla y no tenemos respaldos"></textarea></label>
+      <button class="btn dark" type="submit"><Icon name={SITE_DATA.whatsapp ? 'tabler:brand-whatsapp' : 'tabler:send'} /> Pedir diagnóstico</button>
+      <p class="note" id="lead-note" role="status">{SITE_DATA.whatsapp ? 'Se abrirá WhatsApp con tu mensaje listo para enviar.' : 'Copiaremos tu mensaje y abriremos el chat de Instagram para que lo pegues.'}</p>
+    </form>
+  </div>
+</section>
+<script>
+  const f = document.getElementById('lead') as HTMLFormElement | null;
+  f?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const msg = `Hola TI Magallanes, quiero un diagnóstico sin costo.\nNombre: ${d.get('nombre')}\nEmpresa: ${d.get('empresa')}\nComuna: ${d.get('comuna')}\nEquipos: ${d.get('equipos')}${d.get('mensaje') ? `\nDetalle: ${d.get('mensaje')}` : ''}`;
+    const wa = f.dataset.wa;
+    if (wa) {
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      return;
+    }
+    try { await navigator.clipboard.writeText(msg); } catch {}
+    const n = document.getElementById('lead-note');
+    if (n) n.textContent = 'Mensaje copiado. Pégalo en el chat de Instagram que se abrió.';
+    window.open(f.dataset.ig, '_blank', 'noopener');
+  });
+</script>
+<style>
+  .ct{background:var(--cyan);color:var(--ink);padding:120px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  h2{color:var(--ink);font-size:clamp(36px,5vw,60px);font-weight:900;margin-top:22px}
+  .sub{font-size:19px;margin-top:20px;max-width:520px;color:#073640}
+  .pts{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:12px;font-weight:600}
+  .pts li{display:flex;align-items:center;gap:10px}
+  .pts svg{width:22px;height:22px}
+  .form{background:#fff;border-radius:28px;padding:32px;display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(0,60,80,.5)}
+  label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#1a1d26}
+  input,select,textarea{font:inherit;font-weight:500;font-size:16px;padding:14px 16px;border-radius:14px;border:1.5px solid #d6dde4;background:#f7fafc;color:#1a1d26;width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mag);background:#fff}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form .btn{width:100%;margin-top:6px}
+  .note{font-size:13px;color:#5d6577;text-align:center}
+  @media (max-width:960px){.grid{grid-template-columns:1fr}}
+  @media (max-width:520px){.two{grid-template-columns:1fr}.form{padding:22px}}
+  @media (max-width:760px){.ct{padding:84px 0}}
+</style>

@@ -1,0 +1,134 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Button from '~/components/ui/Button.astro';
+import Image from '~/components/common/Image.astro';
+import type { Testimonials as Props, Testimonial } from '~/types';
+import { Icon } from 'astro-icon/components';
+
+const {
+  title = '',
+  subtitle = '',
+  tagline = '',
+  testimonials = [],
+  callToAction,
+  ...rest
+} = Astro.props;
+
+// --- Lógica para generar el Schema de Reseñas para Google ---
+const testimonialsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  'itemListElement': testimonials.map((testimonial: Testimonial, index: number) => ({
+    '@type': 'ListItem',
+    'position': index + 1,
+    'item': {
+      '@type': 'Review',
+      'reviewRating': {
+        '@type': 'Rating',
+        'ratingValue': '5', // Se asume una calificación de 5 estrellas
+        'bestRating': '5',
+      },
+      'author': {
+        '@type': 'Person',
+        'name': testimonial.name,
+      },
+      'reviewBody': testimonial.testimonial,
+    },
+  })),
+};
+---
+
+<WidgetWrapper {...rest} containerClass={`max-w-7xl mx-auto ${rest.classes?.container ?? ''}`}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+
+  {/* --- INICIO DE LA MODIFICACIÓN: CARRUSEL DE TESTIMONIOS --- */}
+  <div id="testimonial-carousel" class="relative w-full max-w-4xl mx-auto">
+    <div class="overflow-hidden">
+      <div id="testimonial-track" class="flex transition-transform duration-500 ease-in-out">
+        {
+          testimonials &&
+            testimonials.map(({ testimonial, name, job, image }) => (
+              <div class="testimonial-slide flex-shrink-0 w-full px-2">
+                <div class="h-full flex flex-col items-center text-center p-8 rounded-lg bg-white dark:bg-slate-800 shadow-lg border dark:border-slate-700">
+                  <Icon name="tabler:quote" class="w-12 h-12 text-green-500 mb-4" />
+                  {testimonial && (
+                    <blockquote class="flex-grow">
+                      <p class="text-xl text-muted italic">"{testimonial}"</p>
+                    </blockquote>
+                  )}
+                  <div class="mt-6 flex items-center">
+                    {image && (
+                      <div class="h-14 w-14 rounded-full border-2 border-green-500 p-1 shrink-0">
+                        <Image
+                          class="h-full w-full object-cover rounded-full"
+                          width={56}
+                          height={56}
+                          {...image}
+                        />
+                      </div>
+                    )}
+                    <div class="grow ml-4 text-left">
+                      {name && <p class="text-base font-bold text-gray-800 dark:text-slate-200">{name}</p>}
+                      {job && <p class="text-sm text-muted">{job}</p>}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+        }
+      </div>
+    </div>
+
+    {/* Controles del Carrusel */}
+    <button id="prev-btn" class="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 p-2 rounded-full bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 shadow-md transition-colors">
+      <Icon name="tabler:chevron-left" class="w-6 h-6" />
+    </button>
+    <button id="next-btn" class="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 p-2 rounded-full bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 shadow-md transition-colors">
+      <Icon name="tabler:chevron-right" class="w-6 h-6" />
+    </button>
+  </div>
+  {/* --- FIN DE LA MODIFICACIÓN --- */}
+  
+  {
+    callToAction && (
+      <div class="flex justify-center mx-auto w-fit mt-8 md:mt-12 font-medium">
+        <Button {...callToAction} />
+      </div>
+    )
+  }
+</WidgetWrapper>
+
+<script define:vars={{ numTestimonials: testimonials.length }}>
+  document.addEventListener('astro:page-load', () => {
+    const track = document.getElementById('testimonial-track');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    let currentIndex = 0;
+
+    function updateCarousel() {
+      if (track) {
+        const slideWidth = (track.querySelector('.testimonial-slide') as HTMLElement)?.offsetWidth || 0;
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+      }
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      currentIndex = (currentIndex > 0) ? currentIndex - 1 : numTestimonials - 1;
+      updateCarousel();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      currentIndex = (currentIndex < numTestimonials - 1) ? currentIndex + 1 : 0;
+      updateCarousel();
+    });
+
+    // Ajustar el carrusel si la ventana cambia de tamaño
+    window.addEventListener('resize', updateCarousel);
+    updateCarousel(); // Llamada inicial
+  });
+</script>
+
+<!-- Se inyecta el script de Structured Data para SEO -->
+<script type="application/ld+json" set:html={JSON.stringify(testimonialsSchema, null, 2)} />
+

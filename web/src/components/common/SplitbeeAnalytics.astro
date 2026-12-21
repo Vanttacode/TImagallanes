@@ -1,0 +1,47 @@
+---
+import { ANALYTICS } from 'astrowind:config';
+
+// Se obtienen las props de la configuración, como el URL del script si es personalizado
+const { doNotTrack = true, noCookieMode = false, url = 'https://cdn.splitbee.io/sb.js' } = Astro.props;
+
+// Nos aseguramos de que solo funcione si la analítica está habilitada en la config.
+const isEnabled = ANALYTICS?.isEnabled;
+---
+
+{isEnabled && (
+  <>
+    {/* Se ha eliminado el banner de consentimiento de cookies */}
+
+    {/* Script que inyecta Splitbee directamente al cargar la página */}
+    <script is:inline define:vars={{ doNotTrack, noCookieMode, url }}>
+      // Nos dice si estamos en modo desarrollo
+      const isDev = import.meta.env.DEV;
+
+      function injectSplitbee() {
+        if (window.splitbee) return; // Evitar inyectar múltiples veces
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = url;
+        script.dataset.respectDnt = String(doNotTrack);
+        script.dataset.noCookie = String(noCookieMode);
+        
+        script.onload = () => {
+          if (isDev) {
+            console.log('[MODO DESARROLLO] Splitbee cargado y listo para rastrear eventos.');
+          }
+        };
+        
+        document.head.appendChild(script);
+      }
+
+      // La lógica se ejecuta solo en el navegador
+      if (typeof window !== 'undefined') {
+        if (isDev) {
+          console.log('[MODO DESARROLLO] Cargando Splitbee (sin consentimiento requerido).');
+        }
+        injectSplitbee();
+      }
+    </script>
+  </>
+)}

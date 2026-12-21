@@ -1,0 +1,60 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+
+// Se define la estructura de cada item que se pasará al componente
+export interface Item {
+  title: string;
+  description: string;
+  href: string;
+  videoSrc: string;
+  imageSrc: string; // Nueva propiedad para la imagen de fondo
+  color: string; // Color para el título
+}
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  items?: Array<Item>;
+}
+
+const { title, subtitle, items = [] } = Astro.props;
+---
+
+<section class="w-full min-h-screen bg-gray-900 flex flex-col justify-center items-center p-4">
+  {/* Encabezado Opcional */}
+  {(title || subtitle) && (
+    <div class="mb-10 text-center">
+      <Headline
+        title={title}
+        subtitle={subtitle}
+        classes={{
+          title: 'text-white',
+          subtitle: 'text-gray-300'
+        }}
+      />
+    </div>
+  )}
+
+  {/* Rejilla Dinámica */}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 w-full h-full max-h-[80vh]">
+    {items.map((item) => (
+      <a href={item.href} class="relative group overflow-hidden rounded-lg cursor-pointer block">
+        {/* Imagen de Fondo Estática */}
+        <img src={item.imageSrc} alt={item.title} class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+
+        {/* Video que aparece al hacer hover */}
+        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-110">
+          <source src={item.videoSrc} type="video/mp4" />
+        </video>
+        
+        {/* Superposición de color y texto */}
+        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-colors duration-500 flex items-center justify-center">
+          <div class="text-center text-white px-4">
+            <h3 class={`text-2xl font-bold ${item.color} mb-2 font-serif`}>{item.title}</h3>
+            <p class="text-sm md:text-base opacity-90">{item.description}</p>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

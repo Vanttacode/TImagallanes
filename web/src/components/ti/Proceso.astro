@@ -1,0 +1,32 @@
+---
+const steps = [
+  ['Diagnóstico sin costo', 'Vamos a tu empresa o local, revisamos equipos, red, impresoras y respaldos. Te dejamos un informe con lo urgente y lo que puede esperar.'],
+  ['Propuesta en UF', 'Te recomendamos el plan según tus equipos, sin letra chica. Si tienes algo especial, lo armamos a medida.'],
+  ['Puesta a punto', 'Ordenamos lo que encontramos, hacemos inventario, instalamos el monitoreo y dejamos los respaldos funcionando.'],
+  ['Mantención todos los meses', 'Visita programada, soporte remoto ilimitado y, según el plan, monitoreo e informe mensual.'],
+];
+---
+<section class="sec light" id="proceso">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2 class="h2">De apagar incendios<br />a no tenerlos.</h2>
+    </div>
+    <ol>
+      {steps.map(([t, d], i) => (
+        <li class="reveal"><span class="n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  ol{list-style:none;padding:0;margin:64px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  li{background:#fff;border-radius:var(--r);padding:30px 26px;border:1px solid rgba(5,5,7,.06);position:relative}
+  .n{font-family:var(--h);font-weight:900;font-size:44px;color:var(--mag);line-height:1}
+  li:nth-child(2) .n{color:var(--cyan)}
+  li:nth-child(3) .n{color:var(--ink)}
+  h3{font-size:19px;margin-top:22px}
+  p{color:#4a5263;font-size:15px;margin-top:10px}
+  @media (max-width:960px){ol{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){ol{grid-template-columns:1fr}}
+</style>

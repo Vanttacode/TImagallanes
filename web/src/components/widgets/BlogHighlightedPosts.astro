@@ -1,0 +1,73 @@
+---
+import { APP_BLOG } from 'astrowind:config';
+import Grid from '~/components/blog/Grid.astro';
+import List from '~/components/blog/List.astro'; // Se importa el componente de lista
+import { getBlogPermalink } from '~/utils/permalinks';
+import { findPostsByFilter } from '~/utils/blog'; // Se asume una nueva función de utilidad
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+import type { Widget } from '~/types';
+
+// Se actualizan las props para el nuevo sistema de filtro y layout
+export interface Props extends Widget {
+  title?: string;
+  information?: string;
+  filter?: {
+    category?: string;
+    tag?: string;
+  };
+  count?: number;
+  layout?: 'grid' | 'list';
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  information = await Astro.slots.render('information'),
+  filter,
+  count = 4,
+  layout = 'grid', // Layout por defecto: rejilla
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+
+// Se utiliza la nueva función para encontrar posts dinámicamente
+const posts = APP_BLOG.isEnabled ? await findPostsByFilter({ filter, count }) : [];
+---
+
+{
+  APP_BLOG.isEnabled && (
+    <WidgetWrapper id={id} isDark={isDark} containerClass={classes?.container as string} bg={bg}>
+      {/* Se utiliza el componente Headline mejorado */}
+      <Headline
+        title={title}
+        subtitle={information}
+        tagline="Desde Nuestro Blog"
+        classes={{ container: 'max-w-4xl', subtitle: 'text-lg' }}
+      />
+      
+      {posts && posts.length > 0 ? (
+        <>
+          {/* Se elige el layout a renderizar según la prop 'layout' */}
+          {layout === 'grid' ? <Grid posts={posts} /> : <List posts={posts} />}
+
+          {/* Botón de "Llamada a la Acción" mejorado */}
+          <div class="mt-12 text-center">
+            <Button variant="primary" href={getBlogPermalink()}>
+              Ver Todas las Entradas
+            </Button>
+          </div>
+        </>
+      ) : (
+        // Se muestra el mensaje de "Estado Vacío"
+        <div class="text-center py-16 px-6 bg-gray-100 dark:bg-slate-800 rounded-lg">
+          <h3 class="text-2xl font-bold mb-2">No se encontraron entradas</h3>
+          <p class="text-muted dark:text-slate-400">Pronto tendremos nuevo contenido en esta sección. ¡Vuelve a visitarnos!</p>
+        </div>
+      )}
+    </WidgetWrapper>
+  )
+}

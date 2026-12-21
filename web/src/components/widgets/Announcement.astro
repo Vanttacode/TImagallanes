@@ -1,0 +1,93 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+  badge?: string;
+  text?: string;
+  href?: string;
+  endDate?: string; // Formato: "YYYY-MM-DDTHH:mm:ss"
+}
+
+// Valores por defecto para el anuncio
+const { 
+  badge = 'Nuevo', 
+  text = '¡Conoce nuestros planes de Soporte TI para empresas!', 
+  href = '/mollytech',
+  endDate,
+} = Astro.props;
+---
+
+<div id="announcement-banner" class="hidden relative bg-gray-900 text-sm text-gray-300 px-4 py-3 z-50">
+  <div class="container mx-auto flex items-center justify-center gap-4 flex-wrap">
+    <!-- Contenido del Anuncio -->
+    <div class="flex items-center gap-2">
+      <span class="bg-green-500 text-black font-semibold px-2 py-0.5 text-xs rounded-md">{badge}</span>
+      <a href={href} class="hover:underline font-medium">{text}</a>
+    </div>
+
+    <!-- Temporizador de Cuenta Regresiva (se muestra solo si 'endDate' existe) -->
+    {endDate && (
+      <div id="countdown-timer" class="flex items-center gap-2 font-mono text-base">
+        <span>La oferta termina en:</span>
+        <span id="countdown-display" class="bg-white/10 px-2 py-1 rounded-md"></span>
+      </div>
+    )}
+
+    <!-- Botón de Cierre -->
+    <button id="close-announcement" aria-label="Cerrar anuncio" class="absolute top-1/2 right-4 -translate-y-1/2 p-1 rounded-full hover:bg-white/20 transition-colors">
+      <Icon name="tabler:x" class="w-5 h-5" />
+    </button>
+  </div>
+
+  <script define:vars={{ endDate }}>
+    const banner = document.getElementById('announcement-banner');
+    const closeBtn = document.getElementById('close-announcement');
+    const countdownDisplay = document.getElementById('countdown-display');
+    const STORAGE_KEY = 'molly_announcement_closed';
+
+    // Función para manejar la visibilidad del banner
+    function handleBannerVisibility() {
+      if (localStorage.getItem(STORAGE_KEY) === 'true') {
+        banner?.classList.add('hidden');
+      } else {
+        banner?.classList.remove('hidden');
+        banner?.classList.add('flex');
+      }
+    }
+
+    // Función para la cuenta regresiva
+    function startCountdown() {
+      if (!endDate || !countdownDisplay) return;
+
+      const targetDate = new Date(endDate).getTime();
+
+      const interval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+          clearInterval(interval);
+          countdownDisplay.textContent = "¡Oferta finalizada!";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownDisplay.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      }, 1000);
+    }
+
+    // Event Listener para el botón de cierre
+    closeBtn?.addEventListener('click', () => {
+      localStorage.setItem(STORAGE_KEY, 'true');
+      banner?.style.setProperty('display', 'none');
+    });
+
+    // Iniciar todo
+    handleBannerVisibility();
+    startCountdown();
+  </script>
+</div>

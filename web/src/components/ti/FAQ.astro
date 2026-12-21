@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+import { cfg, uf } from '~/data/site';
+const V = cfg.vecino;
+const [faro, , hornos] = cfg.planes;
+const qs = [
+  ['¿Qué pasa si algo falla entre una visita y otra?', `Escríbenos. El soporte remoto es ilimitado y respondemos dentro del tiempo de tu plan (4 h, 2 h o 1 h hábil). Si hace falta ir en terreno fuera de la visita mensual, la hora se cobra a la tarifa preferente de tu plan: entre ${uf(hornos.horaExtra)} y ${uf(faro.horaExtra)} UF.`],
+  ['¿Por qué los precios están en UF?', 'Porque es como se cotizan los servicios entre empresas en Chile: el valor se mantiene estable en el tiempo sin renegociar cada año. Facturamos el equivalente en pesos al valor de la UF del día de emisión.'],
+  ['Tengo 3 o 4 equipos, ¿qué me conviene?', `El ${V.nombre} cubre hasta ${V.equipos} equipos y puedes sumar ${uf(V.equipoAdicional)} UF por equipo hasta ${V.maxEquipos}. Desde ${cfg.planesDesde} equipos te conviene el plan ${faro.nombre}, que trae visita mensual.`],
+  ['¿Hay permanencia mínima?', `Los planes TI Empresas son anuales con pago mensual: así podemos planificar visitas y mantención preventiva. El ${V.nombre} no tiene contrato anual, solo un mínimo de 3 meses.`],
+  ['¿Qué significa monitoreo “en vivo”?', `En ${hornos.nombre} tus equipos reportan su estado constantemente. Si un disco empieza a fallar, un equipo se apaga o un respaldo no corre, recibimos la alerta al instante y actuamos antes de que te enteres. En Estrecho el monitoreo es remoto y periódico, con revisión diaria.`],
+  ['¿Atienden máquinas expendedoras, POS y cámaras?', `Sí. Son “equipos especiales”: ${hornos.nombre} incluye hasta 5, y en cualquier plan puedes sumarlos por ${uf((cfg.extras.find((e) => String(e[0]).startsWith('Equipo especial')) ?? ['', 0.3])[1] as number)} UF cada uno.`],
+  ['¿Trabajan fuera de Punta Arenas?', `Sí, con el plan ${cfg.aMedida.nombre}: sucursales en Natales, Porvenir u otras localidades de la región, con visitas y monitoreo a medida.`],
+  ['¿Emiten factura?', 'Sí. TI Magallanes es una marca de Molly Inc, empresa registrada en el SII. Todos los planes se facturan mensualmente.'],
+];
+---
+<section class="sec" id="preguntas">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="h2">Lo que siempre<br />nos preguntan.</h2>
+      <p class="lede">¿Tienes otra duda? Escríbenos por Instagram o WhatsApp y te respondemos en el día.</p>
+    </div>
+    <div class="list reveal">
+      {qs.map(([q, a], i) => (
+        <details open={i === 0}>
+          <summary>{q}<Icon name="tabler:plus" /></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .h2{font-size:clamp(32px,4.2vw,54px)}
+  .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+  .list{display:grid;gap:10px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 24px;transition:border-color .2s}
+  details[open]{border-color:rgba(0,229,255,.35)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:700;font-size:17px;color:#fff}
+  summary::-webkit-details-marker{display:none}
+  summary svg{width:22px;height:22px;flex:none;color:var(--cyan);transition:transform .2s}
+  details[open] summary svg{transform:rotate(45deg)}
+  details p{color:var(--muted);padding:0 0 22px;font-size:15px}
+  @media (max-width:960px){.grid{grid-template-columns:1fr;gap:40px}}
+</style>

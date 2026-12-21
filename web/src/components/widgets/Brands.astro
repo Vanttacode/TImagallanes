@@ -1,0 +1,79 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Brands as Props } from '~/types';
+
+import Image from '~/components/common/Image.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { twMerge } from 'tailwind-merge';
+
+// Se añade la nueva propiedad 'layout'
+export interface BrandsProps extends Props {
+  layout?: 'grid' | 'marquee';
+}
+
+const {
+  title = '',
+  subtitle = '',
+  tagline = '',
+  images = [],
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+  layout = 'grid', // Layout por defecto: rejilla
+} = Astro.props as BrandsProps;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={twMerge('max-w-6xl mx-auto', classes?.container)} bg={bg}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+
+  {layout === 'marquee' ? (
+    // --- LAYOUT DE MARQUESINA CON SCROLL INFINITO ---
+    <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
+      <div class="animate-marquee flex min-w-full shrink-0 items-center justify-around gap-x-6 sm:gap-x-12 lg:gap-x-24">
+        {images.concat(images).map((image) => ( // Se duplican las imágenes para un bucle perfecto
+          image.src && (
+            <Image src={image.src} alt={image.alt || ''} class="h-10 w-auto object-contain shrink-0 hover:pause" width={120} height={40} />
+          )
+        ))}
+      </div>
+    </div>
+  ) : (
+    // --- LAYOUT DE REJILLA CON EFECTOS DE HOVER ---
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 sm:gap-x-12 lg:gap-x-16 gap-y-8">
+      {images.map((image) => (
+        image.src && (
+          <div class="relative group flex justify-center items-center">
+            <Image 
+              src={image.src} 
+              alt={image.alt || ''} 
+              class="h-10 w-auto object-contain grayscale transition-all duration-300 group-hover:grayscale-0 group-hover:scale-110" 
+              width={120} 
+              height={40} 
+            />
+            {/* Tooltip con el nombre de la marca */}
+            <span class="absolute -top-8 scale-0 transition-all rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+              {image.alt}
+            </span>
+          </div>
+        )
+      ))}
+    </div>
+  )}
+</WidgetWrapper>
+
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  
+  .hover\:pause:hover {
+    animation-play-state: paused;
+  }
+</style>

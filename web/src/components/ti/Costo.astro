@@ -1,0 +1,57 @@
+---
+import { Icon } from 'astro-icon/components';
+import { cfg, clp, clpExact } from '~/data/site';
+const [faro, estrecho] = cfg.planes;
+const max = cfg.tecnicoInterno;
+const bars = [
+  { t: 'Técnico interno contratado', v: cfg.tecnicoInterno, label: clpExact(cfg.tecnicoInterno), c: 'dark', note: 'Sueldo, leyes sociales y herramientas' },
+  { t: `Plan ${estrecho.nombre} · ${estrecho.equipos}`, v: estrecho.uf * cfg.uf, label: '≈ ' + clp(estrecho.uf), c: 'mag', note: 'Con monitoreo remoto e informe mensual' },
+  { t: `Plan ${faro.nombre} · ${faro.equipos}`, v: faro.uf * cfg.uf, label: '≈ ' + clp(faro.uf), c: 'cy', note: 'Con visita de mantención mensual' },
+];
+const why = [
+  ['tabler:beach', 'Sin vacaciones ni licencias', 'El servicio sigue aunque una persona falte. Siempre hay un técnico disponible.'],
+  ['tabler:users-group', 'Un equipo, no una persona', 'Redes, impresoras, celulares, POS y expendedoras: cada problema lo ve quien sabe.'],
+  ['tabler:radar-2', 'Herramientas incluidas', 'Monitoreo, inventario y respaldo vienen con el plan. No compras licencias aparte.'],
+];
+---
+<section class="sec light" id="costo">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Haz la cuenta</span>
+      <h2 class="h2">¿Contratar un técnico o tener un plan?</h2>
+      <p class="lede">Un técnico de planta cuesta lo mismo esté o no esté pasando algo. Un plan cuesta una fracción y trae un equipo entero detrás.</p>
+    </div>
+    <div class="bars reveal">
+      {bars.map((b) => (
+        <div class="bar">
+          <div class="meta"><strong>{b.t}</strong><span>{b.note}</span></div>
+          <div class="track"><div class={`fill ${b.c}`} style={`width:${Math.max(30, (b.v / max) * 100)}%`}><span>{b.label}<small>/mes</small></span></div></div>
+        </div>
+      ))}
+      <p class="fine">{cfg.tecnicoInternoNota} Planes en UF + IVA con UF a ${cfg.uf.toLocaleString('es-CL')}.</p>
+    </div>
+    <div class="why">
+      {why.map(([i, t, d]) => (
+        <div class="w reveal"><Icon name={i} /><h3>{t}</h3><p>{d}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .bars{margin-top:56px;display:grid;gap:26px}
+  .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:15px}
+  .meta span{color:#5d6577}
+  .track{background:rgba(5,5,7,.07);border-radius:14px;overflow:hidden}
+  .fill{min-width:max-content;height:72px;border-radius:14px;display:flex;align-items:center;justify-content:flex-end;padding:0 22px;transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .fill span{font-family:var(--h);font-weight:800;font-size:clamp(18px,2.4vw,28px);color:#fff;white-space:nowrap}
+  .fill small{font-family:var(--b);font-size:14px;font-weight:600;opacity:.8;margin-left:4px}
+  .dark{background:var(--ink)}.mag{background:var(--mag)}.cy{background:var(--cyan)}.cy span{color:var(--ink)}
+  .fine{font-size:13px;color:#6b7385}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+  .w{background:#fff;border-radius:var(--r);padding:30px;border:1px solid rgba(5,5,7,.06)}
+  .w svg{width:34px;height:34px;color:var(--mag)}
+  .w h3{font-size:20px;margin:18px 0 8px}
+  .w p{color:#4a5263;font-size:15px}
+  @keyframes grow{from{transform:scaleX(.1)}}
+  @media (max-width:860px){.why{grid-template-columns:1fr}}
+</style>

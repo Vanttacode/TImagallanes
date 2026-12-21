@@ -1,0 +1,65 @@
+---
+import { SITE } from 'astrowind:config';
+import { getAsset } from '~/utils/permalinks';
+import type { MetaData } from '~/types';
+
+export interface Props {
+  metadata?: MetaData;
+}
+
+const { metadata = {} } = Astro.props;
+
+// Se definen valores por defecto, pero se pueden sobreescribir desde cada página
+const {
+  title = SITE.name,
+  description = SITE.description,
+  canonical,
+  image = getAsset('/images/social-share-molly.webp'), // Crea una imagen por defecto para compartir en /public/images/
+  noindex = false,
+  nofollow = false,
+} = metadata;
+
+// Se crea un título formateado para mantener la marca
+const formattedTitle = title && title !== SITE.name ? `${title} — ${SITE.name}` : SITE.name;
+const canonicalUrl = new URL(canonical || Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+---
+
+<!-- Metadatos Fundamentales para SEO -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{formattedTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Control para Robots de Búsqueda (Google, Bing, etc.) -->
+{noindex && <meta name="robots" content="noindex" />}
+{nofollow && <meta name="robots" content="nofollow" />}
+
+<!-- Favicon y Tematización del Navegador -->
+<link rel="icon" type="image/svg+xml" href={getAsset('/favicon.svg')} />
+<link rel="apple-touch-icon" href={getAsset('/apple-touch-icon.png')}>
+<link rel="mask-icon" href={getAsset('/favicon.svg')} color="#32CD32">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="theme-color" content="#ffffff">
+
+<!-- Open Graph (para Facebook, WhatsApp, LinkedIn, etc.) -->
+<meta property="og:title" content={formattedTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="es_CL" />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={formattedTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<!-- Opcional: añade tu usuario de Twitter si tienes -->
+<!-- <meta name="twitter:site" content="@MollyIncChile"> -->
+<!-- <meta name="twitter:creator" content="@MollyIncChile"> -->
+
+<!-- Sitemap -->
+<link rel="sitemap" href={getAsset('/sitemap-index.xml')} />

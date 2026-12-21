@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-440 -540 1150 560" ><defs>
+<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a22"/><stop offset="1" stop-color="#020608"/></linearGradient>
+<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030305"/><stop offset="1" stop-color="#0a1d26"/></linearGradient>
+<linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#0077A0"/></linearGradient>
+<linearGradient id="scrM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3DB0"/><stop offset="1" stop-color="#B5006C"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3d48"/><stop offset="1" stop-color="#1a1b22"/></linearGradient>
+<radialGradient id="glowC"><stop offset="0" stop-color="#00E5FF" stop-opacity=".9"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowM"><stop offset="0" stop-color="#FF0099" stop-opacity=".9"/><stop offset="1" stop-color="#FF0099" stop-opacity="0"/></radialGradient>
+</defs><g transform="translate(0 0) scale(1)">
+  <path d="M-60 0 L40 -330 L120 -420 L190 -470 L260 -440 L330 -520 L420 -500 L520 -380 L600 -260 L700 0 Z" fill="#14161d"/>
+  <path d="M-60 0 L40 -330 L120 -420 L190 -470 L180 -400 L120 -330 L60 -150 L20 0 Z" fill="#00E5FF" opacity=".28"/>
+  <path d="M330 -520 L420 -500 L520 -380 L600 -260 L700 0 L430 0 L470 -260 L410 -420 Z" fill="#000" opacity=".35"/>
+  <path d="M40 -330 L120 -420 L190 -470" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-260 10 C-200 -90 -120 -120 -60 -80 C-20 -50 -40 0 -90 -10 C-60 -40 -90 -70 -130 -50 C-170 -30 -170 10 -150 10 Z" fill="#fff"/>
+  <path d="M-150 10 C-100 -40 -60 -40 -40 -10 L-20 10Z" fill="#00E5FF"/>
+  <path d="M-420 10 C-380 -50 -320 -60 -290 -30 C-300 -40 -330 -30 -340 10Z" fill="#fff" opacity=".8"/>
+  <path d="M-380 -330 q40 -30 80 0 q40 -30 80 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-230 -260 q24 -18 48 0 q24 -18 48 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+</g></svg>

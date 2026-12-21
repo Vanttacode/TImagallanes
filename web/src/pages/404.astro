@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+---
+<Layout metadata={{ title: 'Página no encontrada', robots: { index: false } }}>
+  <section class="nf">
+    <div class="wrap">
+      <p class="n">404</p>
+      <h1>Esta página se perdió en el Estrecho.</h1>
+      <p>Pero tus equipos no tienen por qué. Vuelve al inicio y revisa nuestros planes.</p>
+      <a class="btn" href="/">Volver al inicio</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .nf{min-height:80vh;display:grid;place-items:center;text-align:center;padding:140px 0 80px}
+  .n{font-family:var(--h);font-weight:900;font-size:clamp(90px,18vw,200px);line-height:1;color:var(--mag)}
+  h1{font-size:clamp(26px,4vw,44px);margin-top:12px}
+  .nf p:not(.n){color:var(--muted);margin:18px auto 32px;max-width:480px}
+</style>

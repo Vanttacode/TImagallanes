@@ -1,0 +1,69 @@
+---
+import { Icon } from 'astro-icon/components';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+import type { Steps as Props, Item } from '~/types';
+import { twMerge } from 'tailwind-merge';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  callToAction = await Astro.slots.render('callToAction'),
+  items = [],
+  isReversed = false,
+  ...rest
+} = Astro.props;
+---
+
+<WidgetWrapper {...rest} containerClass={`max-w-6xl mx-auto ${rest.classes?.container ?? ''}`}>
+  <div class={twMerge('flex flex-col gap-12 md:gap-16 md:flex-row', isReversed ? 'md:flex-row-reverse' : '')}>
+    
+    {/* Columna de Texto */}
+    <div class="md:basis-1/2 md:py-4">
+      <Headline
+        title={title}
+        subtitle={subtitle}
+        tagline={tagline}
+        align="left"
+        classes={{
+          container: 'mb-8 md:mb-12',
+          title: 'text-3xl lg:text-4xl',
+        }}
+      />
+      {typeof callToAction === 'string' ? (
+        <div class="prose dark:prose-invert" set:html={callToAction} />
+      ) : (
+        callToAction && callToAction.text && callToAction.href && <Button variant="primary" {...callToAction} />
+      )}
+    </div>
+
+    {/* Columna de Pasos (Rediseñada) */}
+    <div class="md:basis-1/2">
+      <div class="relative">
+        {/* Línea Conectora Vertical */}
+        <div class="absolute left-8 top-0 h-full w-px bg-gray-200 dark:bg-slate-700" />
+        
+        <ul class="space-y-8">
+          {items.map(({ title: itemTitle, description, icon }, index) => (
+            <li class="relative pl-16">
+              {/* Icono / Número */}
+              <div class="absolute left-0 top-0">
+                <span class="flex w-16 h-16 items-center justify-center text-2xl font-bold rounded-full bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-300 ring-8 ring-white dark:ring-slate-900">
+                  {icon ? <Icon name={icon} class="w-8 h-8" /> : index + 1}
+                </span>
+              </div>
+              
+              {/* Tarjeta de Contenido */}
+              <div class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md transition-all duration-300 hover:shadow-xl hover:scale-105">
+                <h3 class="text-xl font-bold font-heading text-gray-800 dark:text-slate-200" set:html={itemTitle} />
+                <p class="mt-2 text-muted dark:text-gray-400" set:html={description} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>

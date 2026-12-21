@@ -1,0 +1,37 @@
+---
+import '~/assets/styles/brand.css';
+import { I18N } from 'astrowind:config';
+import type { MetaData as MetaDataType } from '~/types';
+import Meta from '~/components/common/Metadata.astro';
+import Favicons from '~/components/Favicons.astro';
+import SiteVerification from '~/components/common/SiteVerification.astro';
+import Analytics from '~/components/common/Analytics.astro';
+
+export interface Props {
+  metadata?: MetaDataType;
+}
+const { metadata = {} } = Astro.props;
+const { language, textDirection } = I18N;
+---
+
+<!doctype html>
+<html lang={language} dir={textDirection}>
+  <head>
+    <Meta {...metadata} />
+    <Favicons />
+    <link rel="preload" href="/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <SiteVerification />
+    <Analytics />
+  </head>
+  <body>
+    <slot />
+    <script>
+      const io = new IntersectionObserver(
+        (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
+        { rootMargin: '0px 0px -10% 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

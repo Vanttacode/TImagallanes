@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/inter';
+
+// Se define el nuevo color verde flúor
+const theme = {
+  primary: '#32CD32',   // Verde Flúor
+  secondary: '#32CD32', // Verde Flúor
+};
+---
+
+<style is:inline define:vars={{ ...theme }}>
+  :root {
+    --aw-color-primary: var(--primary);
+    --aw-color-secondary: var(--secondary);
+
+    /* Fuentes y colores base que no cambian */
+    --aw-font-sans: 'Inter Variable';
+    --aw-font-serif: 'Inter Variable';
+    --aw-font-heading: 'Inter Variable';
+
+    --aw-color-accent: rgb(109 40 217);
+    --aw-color-text-heading: rgb(0 0 0);
+    --aw-color-text-default: rgb(16 16 16);
+    --aw-color-text-muted: rgb(16 16 16 / 66%);
+    --aw-color-bg-page: rgb(255 255 255);
+  }
+
+  .dark {
+    /* CORRECCIÓN: Fondo del modo oscuro a negro puro */
+    --aw-color-bg-page: rgb(0 0 0);
+
+    /* Colores de texto para modo oscuro */
+    --aw-color-text-heading: rgb(247, 248, 248);
+    --aw-color-text-default: rgb(229 236 246);
+    --aw-color-text-muted: rgb(229 236 246 / 66%);
+  }
+</style>

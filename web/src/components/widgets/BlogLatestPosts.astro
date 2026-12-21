@@ -1,0 +1,72 @@
+---
+import { APP_BLOG } from 'astrowind:config';
+
+import Grid from '~/components/blog/Grid.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Button from '~/components/ui/Button.astro';
+import type { Widget } from '~/types';
+import { getBlogPermalink } from '~/utils/permalinks';
+// Se cambia findLatestPosts por la nueva función más potente
+import { findPostsByFilter } from '~/utils/blog';
+
+// Se actualizan las props para aceptar el nuevo sistema de filtros
+export interface Props extends Widget {
+  title?: string;
+  information?: string;
+  filter?: {
+    category?: string;
+    tag?: string;
+  };
+  count?: number;
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  information = await Astro.slots.render('information'),
+  filter,
+  count = 4,
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+
+// Se utiliza la nueva función para encontrar posts dinámicamente
+// Si no hay filtro, devuelve los últimos posts por defecto.
+const posts = APP_BLOG.isEnabled ? await findPostsByFilter({ filter, count }) : [];
+---
+
+{
+  APP_BLOG.isEnabled && (
+    <WidgetWrapper id={id} isDark={isDark} containerClass={classes?.container as string} bg={bg}>
+      {/* Se utiliza el componente Headline para un título más consistente */}
+      <Headline
+        title={title}
+        subtitle={information}
+        tagline="Desde Nuestro Blog"
+        classes={{ container: 'max-w-4xl', subtitle: 'text-lg' }}
+      />
+      
+      {posts && posts.length > 0 ? (
+        <>
+          <Grid posts={posts} />
+
+          {/* Botón de "Llamada a la Acción" mejorado */}
+          <div class="mt-12 text-center">
+            <Button variant="primary" href={getBlogPermalink()}>
+              Ver Todas las Entradas
+            </Button>
+          </div>
+        </>
+      ) : (
+        // Se muestra el mensaje de "Estado Vacío" si no se encuentran posts
+        <div class="text-center py-16 px-6 bg-gray-100 dark:bg-slate-800 rounded-lg">
+          <h3 class="text-2xl font-bold mb-2">No se encontraron entradas</h3>
+          <p class="text-muted dark:text-slate-400">Pronto tendremos nuevo contenido en esta sección. ¡Vuelve a visitarnos!</p>
+        </div>
+      )}
+    </WidgetWrapper>
+  )
+}

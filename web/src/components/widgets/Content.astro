@@ -1,0 +1,100 @@
+---
+import type { Content as Props, CallToAction } from '~/types';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Image from '~/components/common/Image.astro';
+import Button from '~/components/ui/Button.astro';
+import ItemGrid from '~/components/ui/ItemGrid.astro';
+import { twMerge } from 'tailwind-merge';
+
+// Se añaden las nuevas propiedades 'columnSplit' y 'parallax'
+export interface PropsExtended extends Props {
+  columnSplit?: '1/2' | '1/3' | '2/3';
+  parallax?: boolean;
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  content = await Astro.slots.render('content'),
+  callToAction,
+  items = [],
+  image = await Astro.slots.render('image'),
+  isReversed = false,
+  columnSplit = '1/2', // Proporción de columnas por defecto
+  parallax = false, // Parallax desactivado por defecto
+  ...rest
+} = Astro.props as PropsExtended;
+
+// Se definen las clases para las columnas según la proporción
+const columnClasses = {
+  '1/2': 'md:basis-1/2',
+  '1/3': 'md:basis-1/3',
+  '2/3': 'md:basis-2/3',
+};
+---
+
+<WidgetWrapper
+  {...rest}
+  containerClass={twMerge('max-w-7xl mx-auto', rest.classes?.container)}
+>
+  <Headline
+    title={title}
+    subtitle={subtitle}
+    tagline={tagline}
+  />
+  <div class="mx-auto max-w-7xl p-4 md:px-8">
+    <div class={twMerge('md:flex md:gap-16', isReversed ? 'md:flex-row-reverse' : '')}>
+      
+      {/* Columna de Texto */}
+      <div class={twMerge('self-center', columnClasses[columnSplit])}>
+        {content && <div class="prose dark:prose-invert text-lg mb-8" set:html={content} />}
+        
+        <ItemGrid
+          items={items}
+          columns={1}
+          defaultIcon="tabler:check"
+          classes={{
+            container: 'gap-y-4 md:gap-y-6',
+            panel: 'max-w-none',
+            title: 'text-lg font-medium leading-6 dark:text-white',
+            description: 'mt-1 text-muted dark:text-slate-400',
+            icon: 'w-8 h-8 p-1.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400',
+          }}
+        />
+
+        {callToAction && (
+          <div class="mt-8">
+            <Button variant="primary" {...callToAction} />
+          </div>
+        )}
+      </div>
+
+      {/* Columna de Medios (Imagen o Video) */}
+      <div class="mt-10 md:mt-0 flex-grow">
+        {image && (
+          <div class="relative m-auto max-w-4xl">
+            {typeof image === 'string' ? (
+              <Fragment set:html={image} />
+            ) : image.video ? ( // Si es un video
+              <div class="aspect-video overflow-hidden rounded-lg shadow-lg">
+                <video src={image.video.src} autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+              </div>
+            ) : ( // Si es una imagen
+              <div class:list={[{'overflow-hidden rounded-lg shadow-lg': parallax}]}>
+                <Image
+                  class="mx-auto w-full rounded-lg bg-gray-500 shadow-lg"
+                  class:list={[{'transition-transform duration-500 ease-out group-hover:scale-105': parallax}]}
+                  width={500}
+                  height={500}
+                  {...image}
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>

@@ -1,0 +1,12 @@
+---
+const { size = 40 } = Astro.props;
+---
+<a href="/" class="logo" aria-label="TI Magallanes, ir al inicio">
+  <img src="/iso.webp" width={size} height={size} alt="" />
+  <span>TI MAGALLANES</span>
+</a>
+<style>
+  .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+  .logo img{width:auto;height:40px}
+  .logo span{font-family:CP,'Courier New',monospace;font-weight:700;font-size:19px;letter-spacing:.04em;color:#fff}
+</style>

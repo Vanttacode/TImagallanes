@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -340 520 360" ><defs>
+<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a22"/><stop offset="1" stop-color="#020608"/></linearGradient>
+<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030305"/><stop offset="1" stop-color="#0a1d26"/></linearGradient>
+<linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF" stop-opacity=".55"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#0077A0"/></linearGradient>
+<linearGradient id="scrM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3DB0"/><stop offset="1" stop-color="#B5006C"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3d48"/><stop offset="1" stop-color="#1a1b22"/></linearGradient>
+<radialGradient id="glowC"><stop offset="0" stop-color="#00E5FF" stop-opacity=".9"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowM"><stop offset="0" stop-color="#FF0099" stop-opacity=".9"/><stop offset="1" stop-color="#FF0099" stop-opacity="0"/></radialGradient>
+</defs><g transform="translate(0 0) scale(1)">
+  <ellipse cx="20" cy="10" rx="250" ry="20" fill="#000" opacity=".35"/>
+  <rect x="-150" y="-330" width="300" height="140" rx="6" fill="#fff"/>
+  <rect x="-150" y="-330" width="300" height="140" rx="6" fill="#000" opacity=".06"/>
+  <rect x="-120" y="-330" width="240" height="30" fill="#e6edf0"/>
+  <path d="M-110 -330 L110 -330 L110 -250 L-110 -250 Z" fill="#fff"/><rect x="-90" y="-310" width="150" height="10" rx="4" fill="#00E5FF"/><rect x="-90" y="-290" width="110" height="10" rx="4" fill="#c9d3d8"/>
+  <rect x="-220" y="-220" width="440" height="200" rx="26" fill="#eef3f5"/>
+  <path d="M40 -220 L194 -220 Q220 -220 220 -194 L220 -46 Q220 -20 194 -20 L40 -20 Z" fill="#000" opacity=".12"/>
+  <rect x="-220" y="-110" width="440" height="20" fill="#FF0099"/>
+  <rect x="120" y="-190" width="70" height="30" rx="8" fill="#14161d"/><circle cx="140" cy="-175" r="7" fill="#00E5FF"/>
+  <rect x="-160" y="-40" width="320" height="34" rx="6" fill="#14161d"/>
+</g></svg>
