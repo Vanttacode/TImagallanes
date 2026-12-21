@@ -1,0 +1,79 @@
+{
+  "_nota": "Edita estos valores y ejecuta `node instagram/src/render.cjs` para regenerar todas las gráficas.",
+  "handle": "@ti.magallanes",
+  "web": "timagallanes.cl",
+  "ciudad": "Punta Arenas",
+  "uf": 41600,
+  "notaPrecios": "Valores en UF + IVA. Contrato anual, pago mensual.",
+  "planes": [
+    {
+      "id": "faro",
+      "nombre": "Faro",
+      "equipos": "1 a 5 equipos",
+      "para": "Oficinas pequeñas y profesionales",
+      "promesa": "Alguien que te responde siempre que algo falla.",
+      "uf": 2.5,
+      "incluye": [
+        "Soporte remoto ilimitado por WhatsApp y teléfono",
+        "Respuesta en 4 horas hábiles",
+        "2 horas de visita presencial al mes",
+        "Mantención preventiva cada 6 meses",
+        "Inventario de equipos y licencias"
+      ],
+      "horaExtra": 0.9
+    },
+    {
+      "id": "estrecho",
+      "nombre": "Estrecho",
+      "equipos": "6 a 15 equipos",
+      "para": "Pymes con oficina y equipo en crecimiento",
+      "promesa": "Tu área de TI completa, sin contratar a nadie.",
+      "uf": 6.5,
+      "popular": true,
+      "incluye": [
+        "Todo lo del plan Faro",
+        "Respuesta en 2 horas hábiles",
+        "4 horas de visita presencial al mes",
+        "Mantención preventiva cada 3 meses",
+        "Impresoras y hasta 10 celulares incluidos",
+        "Monitoreo de respaldos e informe mensual"
+      ],
+      "horaExtra": 0.8
+    },
+    {
+      "id": "hornos",
+      "nombre": "Cabo de Hornos",
+      "equipos": "16 a 30 equipos",
+      "para": "Empresas con varias áreas o turnos",
+      "promesa": "Para operaciones que no se pueden detener.",
+      "uf": 12,
+      "incluye": [
+        "Todo lo del plan Estrecho",
+        "Respuesta en 1 hora · críticas en 30 min",
+        "10 horas de visita presencial al mes",
+        "Redes, WiFi y firewall administrados",
+        "Respaldos gestionados y probados",
+        "Hasta 5 equipos especiales: expendedoras, POS, cámaras",
+        "Reunión trimestral de planificación TI"
+      ],
+      "horaExtra": 0.7
+    }
+  ],
+  "aMedida": {
+    "nombre": "Expedición",
+    "para": "Más de 30 equipos, sucursales o necesidades especiales",
+    "ejemplos": ["Sucursales en Natales o Porvenir", "Turnos y horario extendido", "Parques de máquinas expendedoras", "Flotas de celulares corporativos"]
+  },
+  "extras": [
+    ["Equipo adicional", 0.45],
+    ["Celular adicional", 0.15],
+    ["Equipo especial (expendedora, POS, cámara)", 0.3]
+  ],
+  "sos": {
+    "libre": { "nombre": "S.O.S Libre", "mensual": 0, "hora": 1.2, "respuesta": "24 h hábiles" },
+    "prioritario": { "nombre": "S.O.S Prioritario", "mensual": 1.5, "horasIncluidas": 1, "hora": 0.9, "respuesta": "4 h hábiles" },
+    "horaPublica": 1.5
+  },
+  "tecnicoInterno": 1100000,
+  "tecnicoInternoNota": "Costo empresa aproximado de un técnico de soporte con contrato (sueldo, leyes sociales, herramientas). Referencial."
+}
