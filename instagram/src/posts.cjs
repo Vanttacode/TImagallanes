@@ -1,7 +1,7 @@
 // Contenido de las publicaciones. Cada slide: {theme, html}. Feed 1080x1350.
 const { cfg, icon, ill, svg, iso, ck, uf, ufClp } = require('./lib.cjs');
 const [FARO, ESTRECHO, HORNOS] = cfg.planes;
-const S = cfg.sos;
+const V = cfg.vecino;
 
 // Escena nocturna de Magallanes reutilizable (fondo)
 const night = (W, H, seaY, extra = '', seed = 4) =>
@@ -50,8 +50,8 @@ posts.push({
       html:
         col(T('Dos formas de trabajar con nosotros.', 'x4') + `<div style="display:flex;flex-direction:column;gap:26px">` +
           [
-            ['calendar-event', 'Plan anual, pago mensual', 'Mantención preventiva + soporte cuando algo falla. Valor fijo según tus equipos.'],
-            ['sos', 'Convenio S.O.S', 'Sin plan anual. Atención prioritaria y tarifa preferente cuando la necesitas.'],
+            ['calendar-event', 'Planes TI Empresas', `Desde ${cfg.planesDesde} equipos. Visita de mantención mensual + soporte cuando algo falla.`],
+            ['building-store', V.nombre, `Para el negocio de barrio con 1 o 2 equipos: tu hora técnica mensual por ${uf(V.uf)} UF.`],
           ]
             .map(([i, t, d]) => `<div style="background:#050507;color:#fff;border-radius:36px;padding:40px;display:flex;gap:30px;align-items:flex-start"><div style="flex:none;width:96px;height:96px;border-radius:28px;background:#FF0099;display:flex;align-items:center;justify-content:center">${icon(i, 56, '#fff', 2)}</div><div><div style="font:800 40px/1.1 U;letter-spacing:-.02em">${t}</div><div class="b s dim" style="margin-top:12px;font-size:29px">${d}</div></div></div>`)
             .join('') + `</div><div><span class="btn k">Cotiza por DM ${icon('arrow-right', 36, '#fff', 2.6)}</span></div>`),
@@ -139,7 +139,7 @@ posts.push({
       ill.compass(5190, 1010, 0.48),
       11),
   slides: [
-    { html: box('left:72px;right:72px;top:120px', `<span class="pill w">Planes TI Magallanes</span>${T('Elige tu ruta.', 'x1', 'margin-top:36px')}<div class="b" style="margin-top:30px;max-width:820px">Plan anual con pago mensual, según el tamaño de tu empresa.</div><div class="b s dim" style="margin-top:24px">Desliza para recorrerlos →</div>`) },
+    { html: box('left:72px;right:72px;top:120px', `<span class="pill w">Planes TI Empresas</span>${T('Elige tu ruta.', 'x1', 'margin-top:36px')}<div class="b" style="margin-top:30px;max-width:820px">Desde ${cfg.planesDesde} equipos. Visita de mantención todos los meses, en todos los planes.</div><div class="b s dim" style="margin-top:24px">Desliza para recorrerlos →</div>`) },
     { html: box('left:72px;width:620px;top:100px', planSlide(FARO)) + box('left:72px;width:620px;top:760px', incl(FARO, '')) },
     { html: box('left:72px;right:72px;top:100px', planSlide(ESTRECHO)) + box('left:72px;width:700px;top:720px', incl(ESTRECHO, 'm')) },
     { html: box('left:72px;right:72px;top:100px', planSlide(HORNOS)) + box('left:72px;width:760px;top:700px', incl(HORNOS, '')) },
@@ -151,49 +151,39 @@ posts.push({
       html: box('left:72px;right:72px;top:100px', `${T('Resumen', 'x3')}<div class="b s dim" style="margin-top:14px">${cfg.notaPrecios}</div>`) +
         box('left:72px;right:72px;top:360px', `<div class="glass" style="padding:16px 40px">${cfg.planes
           .map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:1.5px solid rgba(255,255,255,.1)"><div><div style="font:800 40px U;letter-spacing:-.02em">${p.nombre}</div><div style="font:500 26px I;opacity:.65;margin-top:6px">${p.equipos}</div></div><div style="text-align:right"><div style="font:900 56px U;letter-spacing:-.03em;color:${p.popular ? '#FF0099' : '#00E5FF'}">${uf(p.uf)} UF</div><div style="font:500 22px I;opacity:.6">${ufClp(p.uf)}</div></div></div>`)
-          .join('')}<div style="display:flex;justify-content:space-between;align-items:center;padding:30px 0"><div><div style="font:800 40px U">${cfg.aMedida.nombre}</div><div style="font:500 26px I;opacity:.65;margin-top:6px">Más de 30 equipos</div></div><div style="font:800 40px U;color:#fff">A medida</div></div></div>
+          .join('')}<div style="display:flex;justify-content:space-between;align-items:center;padding:30px 0"><div><div style="font:800 40px U">${cfg.aMedida.nombre}</div><div style="font:500 26px I;opacity:.65;margin-top:6px">${cfg.aMedida.equipos}</div></div><div style="font:800 40px U;color:#fff">A medida</div></div></div>
           <div style="font:500 24px/1.45 I;opacity:.7;margin-top:26px">Adicionales: ${cfg.extras.map(([t, v]) => `${t.toLowerCase()} ${uf(v)} UF`).join(' · ')}.</div>`),
     },
   ],
 });
 
-// ───────── P04 Convenio S.O.S ─────────
+// ───────── P04 Convenio Vecino (negocios chicos) ─────────
 posts.push({
-  id: 'p04-convenio-sos',
+  id: 'p04-convenio-vecino',
   slides: [
     {
       theme: 'mag',
-      html: svg(1080, 1350, ill.lifering(700, 900, 1.05)) +
-        box(`${L};top:110px`, `<span class="pill">Sin plan anual</span>${T('Convenio S.O.S', 'x1', 'margin-top:30px;font-size:120px')}<div class="b" style="margin-top:22px;max-width:520px">Para cuando algo falla y no puede esperar.</div>`),
+      html: svg(1080, 1350, `<rect y="1150" width="1080" height="200" fill="#B5006C"/>${ill.shop(560, 1190, 0.95)}`) +
+        box(`${L};top:100px`, `<span class="pill">Para negocios de barrio</span>${T(V.nombre, 'x2', 'margin-top:28px;font-size:104px')}<div class="b" style="margin-top:18px;max-width:900px">Tu técnico de confianza por ${uf(V.uf)} UF al mes.</div>`),
     },
     {
       theme: 'dark',
-      html: svg(1080, 1350, ill.flare(860, 330, 0.9)) +
-        box(`${L};top:110px`, `<span class="pill c">Sin mensualidad</span>${T(S.libre.nombre, 'x3', 'margin-top:28px')}<div class="b s dim" style="margin-top:16px;max-width:560px">Firmas el convenio y lo usas solo cuando lo necesitas.</div>`) +
-        box(`${L};top:640px`, `<div class="card" style="display:flex;flex-direction:column;gap:26px">
-          <div style="display:flex;align-items:baseline;gap:16px"><div class="price" style="font-size:120px;color:#00E5FF">${uf(S.libre.hora)}<small>UF/hora</small></div></div>
-          <div style="font:600 26px I;opacity:.6;margin-top:-8px">Sin convenio: ${uf(S.horaPublica)} UF/hora</div>
-          ${ck('Convenio sin costo de suscripción')}${ck(`Respuesta en ${S.libre.respuesta}`)}${ck('Prioridad sobre clientes sin convenio')}</div>`),
+      html: box(`${L};top:100px`, `<span class="pill c">${V.para}</span><div style="display:flex;align-items:baseline;gap:10px;margin-top:36px"><div class="price" style="color:#00E5FF;font-size:170px">${uf(V.uf)}<small>UF/mes</small></div></div>
+          <div style="font:600 28px I;opacity:.7;margin-top:14px">+ IVA · ${ufClp(V.uf)} al mes · menos de $${Math.ceil((V.uf * cfg.uf) / 30 / 100) * 100 === 1700 ? '1.700' : (Math.ceil((V.uf * cfg.uf) / 30 / 100) * 100).toLocaleString('es-CL')} al día</div>`) +
+        box(`${L};top:560px`, `<div class="card" style="display:flex;flex-direction:column;gap:22px">${V.incluye.map((t) => ck(t)).join('')}</div>`),
     },
     {
-      theme: 'dark',
-      html: svg(1080, 1350, ill.flare(860, 330, 0.9)) +
-        box(`${L};top:110px`, `<span class="pill m">Con mensualidad</span>${T(S.prioritario.nombre, 'x4', 'margin-top:28px')}<div class="b s dim" style="margin-top:16px;max-width:560px">Para equipos críticos o fallas frecuentes.</div>`) +
-        box(`${L};top:640px`, `<div class="card" style="display:flex;flex-direction:column;gap:26px;border-color:#FF0099">
-          <div class="price" style="font-size:120px;color:#FF0099">${uf(S.prioritario.mensual)}<small>UF/mes</small></div>
-          <div style="font:600 26px I;opacity:.6;margin-top:-8px">+ IVA · ${ufClp(S.prioritario.mensual)} al mes</div>
-          ${ck(`${S.prioritario.horasIncluidas} hora técnica incluida cada mes`, 'm')}${ck(`Hora adicional a ${uf(S.prioritario.hora)} UF`, 'm')}${ck(`Respuesta en ${S.prioritario.respuesta} · prioridad máxima`, 'm')}</div>`),
+      theme: 'lt',
+      html: col(T('¿Para qué te sirve tu hora?', 'x3') + `<div style="display:flex;flex-direction:column;gap:18px">${V.cubre
+        .map(([i, t], k) => `<div style="display:flex;gap:26px;align-items:center;background:#fff;border-radius:28px;padding:22px 28px;box-shadow:0 20px 40px rgba(0,40,60,.06)"><div style="flex:none;width:78px;height:78px;border-radius:22px;background:${k % 2 ? '#FF0099' : '#050507'};display:flex;align-items:center;justify-content:center">${icon(i, 46, k % 2 ? '#fff' : '#00E5FF', 2)}</div><div style="font:600 31px/1.25 I">${t}</div></div>`)
+        .join('')}</div>`),
     },
     {
       theme: 'cy',
-      html: col(T('¿Cuál te conviene?', 'x3') + `<div style="display:flex;flex-direction:column;gap:22px">` +
-          [
-            ['Falla algo un par de veces al año', S.libre.nombre],
-            ['Algo falla todos los meses', S.prioritario.nombre],
-            ['No te puedes permitir que falle', 'Plan anual'],
-          ]
-            .map(([q, a], k) => `<div style="background:${k === 2 ? '#050507' : '#fff'};color:${k === 2 ? '#fff' : '#050507'};border-radius:32px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px"><div style="font:600 30px/1.3 I;max-width:520px">${q}</div><div style="display:flex;align-items:center;gap:14px;font:800 30px U;letter-spacing:-.02em;color:${k === 2 ? '#00E5FF' : '#FF0099'};white-space:nowrap">${icon('arrow-right', 34, 'currentColor', 2.8)}${a}</div></div>`)
-            .join('') + `</div><div><span class="btn k">Activa tu convenio por DM</span></div>`),
+      html: col(T('Haz la cuenta.', 'x2') + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div style="background:#fff;border-radius:32px;padding:34px"><div style="font:700 26px I;opacity:.6">Sin convenio</div><div style="font:900 72px U;letter-spacing:-.04em;margin:10px 0">${uf(V.horaSinConvenio)} UF</div><div style="font:500 26px/1.35 I">por cada hora, cuando haya técnico disponible.</div></div>
+          <div style="background:#050507;color:#fff;border-radius:32px;padding:34px"><div style="font:700 26px I;color:#00E5FF">Convenio Vecino</div><div style="font:900 72px U;letter-spacing:-.04em;margin:10px 0;color:#FF0099">${uf(V.uf)} UF</div><div style="font:500 26px/1.35 I">al mes, con tu hora incluida y prioridad.</div></div></div>
+          <div><span class="btn k">Escribe «VECINO» por DM</span><div style="font:600 26px I;margin-top:26px">¿Tienes ${cfg.planesDesde} equipos o más? Mira nuestros planes TI Empresas.</div></div>`),
     },
   ],
 });

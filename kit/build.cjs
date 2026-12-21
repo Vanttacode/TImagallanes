@@ -15,7 +15,7 @@ const caps = {};
 for (const m of md.matchAll(/\*\*(P\d\d) · ([^*]+)\*\*\n((?:> .*\n?)+)/g)) caps[m[1]] = { t: m[2].trim(), c: m[3].replace(/^> ?/gm, '').trim() };
 
 const posts = [
-  ['p01-lanzamiento', 'P01'], ['p02-tecnico-vs-plan', 'P02'], ['p03-planes', 'P03'], ['p04-convenio-sos', 'P04'],
+  ['p01-lanzamiento', 'P01'], ['p02-tecnico-vs-plan', 'P02'], ['p03-planes', 'P03'], ['p04-convenio-vecino', 'P04'],
   ['p05-cinco-senales', 'P05'], ['p06-respaldos-321', 'P06'], ['p07-preventiva-vs-urgencia', 'P07'], ['p08-asi-se-ve', 'P08'],
   ['p09-equipos-especiales', 'P09'], ['p10-mito-sobrino', 'P10'], ['p11-celulares', 'P11'], ['p12-diagnostico', 'P12'],
 ].map(([id, k]) => ({ id, k, slides: imgs.filter((f) => f.startsWith(id)), ...caps[k] }));
@@ -24,7 +24,7 @@ const week = [['P01', 'P02', 'P03'], ['P05', 'P04', 'P09'], ['P06', 'P08', 'P10'
 const byK = Object.fromEntries(posts.map((p) => [p.k, p]));
 const gridOrder = [...posts].reverse();
 const highlights = imgs.filter((f) => /^h0/.test(f));
-const hlNames = ['Planes', 'S.O.S', 'Servicios', 'Equipos', 'Tips', 'Contacto'];
+const hlNames = ['Planes', 'Vecino', 'Servicios', 'Equipos', 'Tips', 'Contacto'];
 const stories = imgs.filter((f) => /^s0/.test(f));
 const comp = [
   ['IT Projects', 'https://www.it-projects.cl/', '3,3 – 16,9 UF', 'Selector por n° de personas y SLA en barras'],
@@ -88,14 +88,16 @@ nav a:hover,nav a:focus-visible{background:#1b1b24;outline:none}
 .plan{background:var(--k2);border:1.5px solid #23232d;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px}
 .plan.pop{border-color:var(--m);box-shadow:0 0 0 1px var(--m),0 30px 60px rgba(255,0,153,.18)}
 .plan .p{font:900 54px/1 Unbounded;letter-spacing:-.04em;color:var(--c)}.plan.pop .p{color:var(--m)}
-.plan .p small{font:600 16px Inter;letter-spacing:0;color:#fff;opacity:.7;margin-left:6px}
+.plan .p small{display:block;font:600 15px Inter;letter-spacing:0;color:#fff;opacity:.7;margin-top:8px}
 .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
 .plan li{padding-left:24px;position:relative}.plan li:before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--c)}
 .plan.pop li:before{background:var(--m)}
 .muted{opacity:.7;font-size:14px}
-.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
-.sos div{border-radius:28px;padding:28px;background:var(--m);color:var(--k)}.sos div+div{background:var(--c)}
-.sos .p{font:900 40px Unbounded;letter-spacing:-.03em}
+.vec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:22px;background:var(--m);color:var(--k);border-radius:32px;padding:clamp(24px,4vw,44px)}
+.vec .p{font:900 clamp(48px,7vw,72px)/1 Unbounded;letter-spacing:-.04em}.vec .p small{font:700 18px Inter;letter-spacing:0;margin-left:6px}
+.vec ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;align-content:center;font-weight:600}
+.vec li{background:rgba(255,255,255,.9);border-radius:16px;padding:12px 16px}
+@media(max-width:820px){.vec{grid-template-columns:1fr}}
 .post{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:40px 0;border-top:1px solid #1b1b24;align-items:start}
 .car{position:relative}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:22px;scrollbar-width:none}
@@ -134,15 +136,15 @@ footer{padding:32px max(5vw,16px);font-size:13px;opacity:.6}
   <div>
     <span class="pill">Kit de lanzamiento · Instagram</span>
     <h1 style="margin-top:22px">Tu área de TI, sin contratar a nadie.</h1>
-    <p class="lede">Marca ajustada, planes con nombre y precio en UF, 12 publicaciones listas con sus textos, historias, destacados y el calendario del primer mes. Todo pensado para dueños de pymes de ${esc(cfg.ciudad)}.</p>
-    <div class="stats"><div>12<span>publicaciones</span></div><div>${imgs.filter((f) => /^p\d/.test(f)).length}<span>láminas de feed</span></div><div>${stories.length}<span>historias</span></div><div>${uf(cfg.planes[0].uf)} UF<span>plan de entrada</span></div></div>
+    <p class="lede">Marca ajustada, planes con nombre y precio en UF, un convenio para negocios de barrio, 12 publicaciones listas con sus textos, historias, destacados y el calendario del primer mes. Todo pensado para dueños de pymes de ${esc(cfg.ciudad)}.</p>
+    <div class="stats"><div>12<span>publicaciones</span></div><div>${imgs.filter((f) => /^p\d/.test(f)).length}<span>láminas de feed</span></div><div>${stories.length}<span>historias</span></div><div>${uf(cfg.vecino.uf)} UF<span>Convenio Vecino</span></div></div>
   </div>
   <div class="phone"><div class="screen">
     <div class="ph"><img src="img/foto-perfil.webp" alt="Foto de perfil"><div class="n"><div><b>12</b>posts</div><div><b>0</b>seguidores</div><div><b>0</b>seguidos</div></div></div>
     <div class="bio"><strong>TI Magallanes · Soporte TI empresas</strong>
 Tu área de TI, sin contratar a nadie
 PC · celulares · impresoras · expendedoras
-Planes desde ${uf(cfg.planes[0].uf)} UF/mes · Convenio S.O.S
+Planes empresas · Convenio Vecino ${uf(cfg.vecino.uf)} UF
 ${esc(cfg.ciudad)}</div>
     <div class="hls">${highlights.map((h, i) => `<figure><img src="img/${h}" alt="">${hlNames[i]}</figure>`).join('')}</div>
     <div class="grid3">${gridOrder.map((p) => `<img src="${cover(p)}" alt="${esc(p.t)}">`).join('')}</div>
@@ -167,15 +169,18 @@ ${esc(cfg.ciudad)}</div>
 </div></section>
 
 <section class="band" id="planes"><div class="in">
-  <h2>Planes con nombre de Magallanes.</h2>
-  <p class="lede">De lo más simple a lo más exigente de la navegación austral. ${esc(cfg.notaPrecios)} Precios en pesos con UF a $${cfg.uf.toLocaleString('es-CL')}.</p>
+  <h2>Planes TI Empresas con nombre de Magallanes.</h2>
+  <p class="lede">Desde ${cfg.planesDesde} equipos, con visita de mantención todos los meses. ${esc(cfg.notaPrecios)} Precios en pesos con UF a $${cfg.uf.toLocaleString('es-CL')}.</p>
   <div class="plans">${cfg.planes.map((p) => `<div class="plan ${p.popular ? 'pop' : ''}"><span class="pill ${p.popular ? '' : 'c'}" style="align-self:flex-start">${esc(p.equipos)}${p.popular ? ' · el más elegido' : ''}</span><h3 style="font-size:28px">${esc(p.nombre)}</h3><p class="muted">${esc(p.para)}</p><div class="p">${uf(p.uf)}<small>UF/mes + IVA</small></div><p class="muted">≈ ${clp(p.uf)} al mes · hora extra ${uf(p.horaExtra)} UF</p><ul>${p.incluye.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}
   <div class="plan"><span class="pill k" style="align-self:flex-start;background:#fff;color:#050507">A medida</span><h3 style="font-size:28px">${esc(cfg.aMedida.nombre)}</h3><p class="muted">${esc(cfg.aMedida.para)}</p><ul>${cfg.aMedida.ejemplos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="muted">Adicionales: ${cfg.extras.map(([t, v]) => `${esc(t.toLowerCase())} ${uf(v)} UF`).join(' · ')}.</p></div></div>
-  <div class="sos">
-    <div><h3>${esc(cfg.sos.libre.nombre)}</h3><div class="p" style="margin:10px 0">0 UF/mes</div>Firmas el convenio sin costo. Hora técnica a ${uf(cfg.sos.libre.hora)} UF (sin convenio ${uf(cfg.sos.horaPublica)} UF). Respuesta en ${esc(cfg.sos.libre.respuesta)}.</div>
-    <div><h3>${esc(cfg.sos.prioritario.nombre)}</h3><div class="p" style="margin:10px 0">${uf(cfg.sos.prioritario.mensual)} UF/mes</div>${cfg.sos.prioritario.horasIncluidas} hora incluida al mes, adicional a ${uf(cfg.sos.prioritario.hora)} UF. Respuesta en ${esc(cfg.sos.prioritario.respuesta)} con prioridad máxima.</div>
-  </div>
-  <p class="muted" style="margin-top:18px">Propuesta a validar con sus costos reales. El mercado chileno cobra entre 0,6 y 1,2 UF por equipo al mes.</p>
+  <div class="vec"><div>
+    <span class="pill k">${esc(cfg.vecino.para)}</span>
+    <h3 style="font-size:clamp(28px,4vw,44px);margin:16px 0 10px">${esc(cfg.vecino.nombre)}</h3>
+    <p style="font-size:18px;max-width:52ch">Para el ${esc(cfg.vecino.ejemplos)}. Su hora técnica todos los meses, sin contrato anual.</p>
+    <div class="p" style="margin:18px 0 4px">${uf(cfg.vecino.uf)} UF<small>/mes + IVA</small></div>
+    <p style="font-weight:600">≈ ${clp(cfg.vecino.uf)} al mes. Sin convenio, una sola hora cuesta ${uf(cfg.vecino.horaSinConvenio)} UF.</p>
+  </div><ul>${cfg.vecino.incluye.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+  <p class="muted" style="margin-top:18px">Propuesta a validar con sus costos reales. El mercado chileno cobra entre 0,6 y 1,2 UF por equipo al mes, normalmente sin visita mensual incluida.</p>
 </div></section>
 
 <section class="band" id="feed" style="padding-top:0"><div class="in">
@@ -206,7 +211,7 @@ ${esc(cfg.ciudad)}</div>
 
 <section class="band mag" id="pendientes"><div class="in">
   <h2>Lo que falta de su lado.</h2>
-  <div class="todo">${['Validar precios, horas incluidas y tiempos de respuesta que pueden cumplir.', 'Confirmar el diagnóstico sin costo que promete P12.', `Reservar el usuario ${esc(cfg.handle)} o pasarme el definitivo.`, 'Número de WhatsApp para el enlace de la bio.', 'Vectorizar o redibujar el logo.', 'Siguiente paso: la web en Astro con calculadora por número de equipos.'].map((t) => `<div>${t}</div>`).join('')}</div>
+  <div class="todo">${['Validar precios, horas incluidas y tiempos de respuesta que pueden cumplir.', 'Confirmar el diagnóstico sin costo que promete P12.', 'Definir qué herramienta y horario respaldan el monitoreo en vivo de Cabo de Hornos.', 'Número de WhatsApp para el enlace de la bio.', 'Vectorizar o redibujar el logo.', 'Siguiente paso: la web en Astro con calculadora por número de equipos.'].map((t) => `<div>${t}</div>`).join('')}</div>
 </div></section>
 <footer>Kit generado desde el repositorio TImagallanes. Las gráficas se regeneran editando instagram/src/config.json. Mockups de chat, informe y calendario son ejemplos.</footer>
 

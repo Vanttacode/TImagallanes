@@ -22,7 +22,7 @@ Documento de trabajo, diciembre 2026. Las gráficas están en `instagram/out/` y
 | Rol | Color | Uso |
 |---|---|---|
 | Negro | `#050507` | Fondo principal, texto sobre claros |
-| Magenta | `#FF0099` | Ventas, urgencia, plan destacado, S.O.S |
+| Magenta | `#FF0099` | Ventas, plan destacado, Convenio Vecino |
 | Cian | `#00E5FF` | Educativo, datos, confianza |
 | Hielo | `#EFFCFF` | Fondo claro para checklists y tips |
 | Blanco | `#FFFFFF` | Texto sobre oscuros, tarjetas |
@@ -62,34 +62,49 @@ Referencia de mercado: **0,6 a 1,2 UF por equipo al mes** con soporte remoto y e
 
 UF de referencia: $41.600 (diciembre 2026). Todos los valores son **UF + IVA**, contrato anual, pago mensual, reajuste automático por UF.
 
-### Planes anuales
+Dos líneas de producto:
+
+- **Planes TI Empresas** (desde 5 equipos): contrato anual, pago mensual, **visita de mantención todos los meses** en todos los planes.
+- **Convenio Vecino** (1 o 2 equipos): para el negocio de barrio, sin contrato anual.
+
+### Planes TI Empresas
 
 | Plan | Para | UF/mes | ≈ CLP | Incluye |
 |---|---|---|---|---|
-| **Faro** | 1 a 5 equipos | **2,5** | $104.000 | Remoto ilimitado (WhatsApp, teléfono, acceso remoto) · respuesta 4 h hábiles · 2 h presenciales/mes · mantención preventiva semestral · inventario de equipos y licencias |
-| **Estrecho** ⭐ | 6 a 15 equipos | **6,5** | $270.000 | Todo Faro · respuesta 2 h hábiles · 4 h presenciales/mes · preventiva trimestral · impresoras y hasta 10 celulares · monitoreo de respaldos · informe mensual |
-| **Cabo de Hornos** | 16 a 30 equipos | **12** | $499.000 | Todo Estrecho · respuesta 1 h (críticas 30 min) · 10 h presenciales/mes · redes, WiFi y firewall · respaldos gestionados y probados · hasta 5 equipos especiales · reunión trimestral |
-| **Expedición** | +30 equipos o casos especiales | A medida | — | Sucursales en Natales/Porvenir, turnos, parques de expendedoras, flotas de celulares |
+| **Faro** | 5 a 10 equipos | **4,9** | $204.000 | **1 visita de mantención al mes** · remoto ilimitado (WhatsApp, teléfono, acceso remoto) · respuesta 4 h hábiles · impresoras · inventario de equipos y licencias |
+| **Estrecho** ⭐ | 11 a 20 equipos | **9,9** | $412.000 | Todo Faro · **monitoreo remoto** de equipos (discos, antivirus, actualizaciones) · respuesta 2 h hábiles · hasta 10 celulares · respaldos monitoreados · informe mensual |
+| **Cabo de Hornos** | 21 a 40 equipos | **18,9** | $786.000 | Todo Estrecho · **2 visitas de mantención al mes** · **monitoreo en vivo** con alertas al instante · respuesta 1 h (críticas 30 min) · redes, WiFi y firewall · respaldos gestionados y probados · hasta 5 equipos especiales |
+| **Expedición** | Más de 40 equipos o casos especiales | A medida | — | Sucursales en Natales/Porvenir, turnos, parques de expendedoras, flotas de celulares |
 
 Por qué estos nombres: van de lo más simple a lo más exigente de la navegación en Magallanes (un faro que guía → cruzar el Estrecho → doblar el Cabo de Hornos → la expedición a medida). Son locales, fáciles de recordar y cuentan una historia en la panorámica de Instagram.
 
-Por qué estos precios: Faro queda en 0,5 UF por equipo y Estrecho entre 0,43 y 1,08 UF por equipo, dentro o bajo el rango de mercado (0,6–1,2 UF), con más horas presenciales que la competencia de Santiago.
+Por qué estos precios: con la visita mensual incluida, Faro queda entre 0,49 y 0,98 UF por equipo, Estrecho entre 0,50 y 0,90 y Cabo de Hornos entre 0,47 y 0,90. Es el rango alto del mercado (0,6–1,2 UF), justificado por las visitas presenciales y el monitoreo, que la competencia de Santiago cobra aparte.
 
-**Adicionales**: equipo extra 0,45 UF · celular extra 0,15 UF · equipo especial (expendedora, POS, cámara) 0,3 UF.
+**Adicionales**: equipo extra 0,5 UF · celular extra 0,15 UF · equipo especial (expendedora, POS, cámara) 0,3 UF.
 **Hora extra sobre el plan**: Faro 0,9 UF · Estrecho 0,8 UF · Cabo de Hornos 0,7 UF.
 **Traslados** fuera de Punta Arenas (Natales, Porvenir, Cerro Sombrero): se cotizan aparte.
-**Horas presenciales** no son acumulables; fuera de horario (L–V 9–18) con recargo de 50 %.
+**Visitas** no acumulables; fuera de horario (L–V 9–18) con recargo de 50 %.
 
-### Convenio S.O.S (sin plan anual)
+### Convenio Vecino (negocios de barrio)
 
-| | **S.O.S Libre** | **S.O.S Prioritario** |
-|---|---|---|
-| Mensualidad | 0 (se firma sin costo) | **1,5 UF + IVA** (≈ $62.000) |
-| Hora técnica | **1,2 UF** (vs 1,5 UF sin convenio) | 1 h incluida al mes · adicional **0,9 UF** |
-| Respuesta | 24 h hábiles | 4 h hábiles, prioridad máxima |
-| Para quién | Fallas ocasionales | Equipos críticos o fallas frecuentes |
+Reemplaza al antiguo "S.O.S". El nombre le habla directo al almacén, la verdulería, la peluquería, la botillería o el food truck: cercano, de barrio, sin la idea de emergencia.
 
-Regla comercial: si un cliente S.O.S gasta más de 3 meses seguidos el equivalente a un plan, se le ofrece migrar (y se le abona el último mes).
+| | |
+|---|---|
+| Para | Negocios con **1 o 2 equipos** (computador, celular de pedidos, impresora de boletas, POS) |
+| Valor | **1,2 UF + IVA al mes** (≈ $50.000, menos de $1.700 al día) |
+| Incluye | **1 hora técnica al mes**, en el local o remota · las horas no usadas se guardan hasta 3 meses · WhatsApp directo con el técnico · prioridad sobre clientes sin convenio |
+| Hora adicional | 0,9 UF (sin convenio: 1,5 UF) |
+| Contrato | Sin contrato anual, mínimo 3 meses |
+| Equipo extra | 0,4 UF c/u, hasta 4 equipos. Desde 5 equipos pasa a Faro |
+
+Lo que lo hace tentador:
+- **La cuenta es obvia**: sin convenio una hora cuesta 1,5 UF y hay que esperar; con convenio son 1,2 UF al mes con la hora incluida y prioridad.
+- **Nada se pierde**: si un mes no pasa nada, la hora se guarda (hasta 3). Cuando falla el POS un sábado, tiene 3 horas disponibles.
+- **Habla de sus equipos**: la impresora de boletas, la máquina de tarjetas, el WiFi del local, el celular de los pedidos, el computador de la facturación electrónica.
+- **Sin amarras**: mínimo 3 meses, no un año.
+
+Regla comercial: cuando un Vecino crece a 5 equipos o usa más de 3 horas al mes de forma seguida, se le ofrece Faro y se le abona el último mes de convenio.
 
 > ⚠️ **Todo esto es una propuesta.** Validen costos reales (sueldos, traslados, margen) antes de publicar. Cambiar un precio o nombre en `config.json` actualiza todas las gráficas.
 
@@ -105,17 +120,17 @@ Regla comercial: si un cliente S.O.S gasta más de 3 meses seguidos el equivalen
   ```
   Tu área de TI, sin contratar a nadie 🖥️
   PC · celulares · impresoras · expendedoras
-  Planes desde 2,5 UF/mes · Convenio S.O.S
+  Planes empresas · Convenio Vecino 1,2 UF
   📍 Punta Arenas
   ```
 - **Enlace**: WhatsApp con mensaje prellenado (`wa.me/569XXXXXXXX?text=Hola,%20quiero%20cotizar%20un%20plan`) hasta que esté la web.
 - **Botones**: "Enviar mensaje" + "Llamar".
 - **Foto de perfil**: `instagram/out/perfil/foto-perfil.png`.
-- **Destacados** (en este orden): Planes, S.O.S, Servicios, Equipos, Tips, Contacto (`h01`…`h06`).
+- **Destacados** (en este orden): Planes, Vecino, Servicios, Equipos, Tips, Contacto (`h01`…`h06`).
 - **Respuestas guardadas en DM**:
   - `PLAN` → "¡Hola! Para recomendarte un plan necesito 3 datos: ¿cuántos computadores tienen?, ¿cuántas impresoras y celulares de empresa?, ¿tienen equipos especiales como expendedoras o POS?"
   - `DIAGNÓSTICO` → "¡Genial! El diagnóstico es sin costo y dura ~1 hora en tu oficina. ¿Qué día te acomoda esta semana?"
-  - `SOS` → "Te enviamos el convenio para firmar. Mientras, cuéntanos qué está fallando y te ayudamos ahora."
+  - `VECINO` → "¡Hola, vecino! El convenio es 1,2 UF al mes con tu hora técnica incluida. ¿Qué tipo de negocio tienes y qué equipos usas (computador, POS, impresora de boletas, celular)?"
 
 ---
 
@@ -123,14 +138,16 @@ Regla comercial: si un cliente S.O.S gasta más de 3 meses seguidos el equivalen
 
 **Objetivo de los primeros 60 días**: 20 diagnósticos agendados y 5 planes cerrados.
 
-**Público**: dueños, gerentes y administradores de pymes de Punta Arenas (oficinas contables, clínicas, colegios, comercio, hoteles, transporte, empresas con máquinas expendedoras). 28 a 60 años. Deciden por **ahorro, tranquilidad y confianza**.
+**Públicos**:
+- **Empresas (planes)**: dueños, gerentes y administradores de pymes de 5 o más equipos (oficinas contables, clínicas, colegios, hoteles, transporte, empresas con máquinas expendedoras). Deciden por ahorro, continuidad y confianza.
+- **Negocios de barrio (Convenio Vecino)**: almacenes, verdulerías, peluquerías, botillerías, food trucks. Deciden por precio y por tener a alguien de confianza cuando falla el POS o la impresora de boletas.
 
 **Pilares** (mezcla mensual):
 
 | Pilar | % | Objetivo | Piezas |
 |---|---|---|---|
 | Educa | 40 % | Mostrar que saben y generar guardados | P05, P06, P07, P11 |
-| Vende | 30 % | Planes, S.O.S, diagnóstico | P03, P04, P12 |
+| Vende | 30 % | Planes, Convenio Vecino, diagnóstico | P03, P04, P12 |
 | Demuestra | 20 % | Cómo se ve el servicio, casos reales | P08, P09 (+ fotos reales de visitas) |
 | Cercanía | 10 % | Humor, equipo, Punta Arenas | P10 + historias del equipo |
 
@@ -141,13 +158,13 @@ Regla comercial: si un cliente S.O.S gasta más de 3 meses seguidos el equivalen
 | Semana | Lunes | Miércoles | Viernes |
 |---|---|---|---|
 | 1 | P01 Lanzamiento | P02 Técnico vs plan | P03 Planes (panorámica) |
-| 2 | P05 5 señales | P04 Convenio S.O.S | P09 Equipos especiales |
+| 2 | P05 5 señales | P04 Convenio Vecino | P09 Equipos especiales |
 | 3 | P06 Respaldos 3-2-1 | P08 Así se ve tu soporte | P10 Mito del sobrino |
 | 4 | P07 Preventiva vs urgencia | P11 Celulares | P12 Diagnóstico sin costo |
 
 **Antes del día 1**: publicar P03, P04 y P01 juntas para que el perfil no se vea vacío (el grid muestra primero la última), o fijar P01, P03 y P04 arriba.
 
-**Historias**: S01 el día del lanzamiento; S02 (encuesta) los lunes; S04 (tip) los miércoles; S03 (S.O.S) y S05 (planes) se alternan. Sumar detrás de escena real: visitas, equipos reparados (sin datos del cliente), el equipo.
+**Historias**: S01 el día del lanzamiento; S02 (encuesta) los lunes; S04 (tip) los miércoles; S03 (Vecino) y S05 (planes) se alternan. Sumar detrás de escena real: visitas, equipos reparados (sin datos del cliente), el equipo.
 
 ### Captions
 
@@ -156,33 +173,33 @@ Cada caption: gancho en la primera línea, valor, llamado a la acción con palab
 **P01 · Lanzamiento**
 > Tu área de TI, sin contratar a nadie. 🖥️
 > Somos TI Magallanes: mantención y reparación de computadores, celulares, impresoras y equipos especiales (sí, también máquinas expendedoras) para empresas de Punta Arenas.
-> Trabajamos con planes anuales de pago mensual o con nuestro Convenio S.O.S para cuando algo falla.
+> Empresas desde 5 equipos: planes con visita de mantención mensual. Negocios de barrio: Convenio Vecino, tu hora técnica por 1,2 UF al mes.
 > 👉 Escríbenos «PLAN» por DM y te decimos cuánto costaría para tu empresa.
 > #PuntaArenas #Magallanes #SoporteTI #PymesChile #Informática #EmpresasMagallanes
 
 **P02 · Técnico interno vs plan**
 > ¿Contratar un técnico o externalizar? Hicimos la cuenta.
-> Un técnico con contrato cuesta cerca de $1,1 millones al mes, y cuando se va de vacaciones nadie cubre. Un plan TI te da un equipo completo desde 2,5 UF al mes.
+> Un técnico con contrato cuesta cerca de $1,1 millones al mes, y cuando se va de vacaciones nadie cubre. Un plan TI te da un equipo completo, con visita de mantención mensual, desde 4,9 UF al mes.
 > Guarda este post para tu próxima reunión de presupuesto. 📌
 > 👉 «PLAN» por DM.
 > #OutsourcingTI #PuntaArenas #CostosEmpresa #Pymes #SoporteTI
 
 **P03 · Planes**
 > Elige tu ruta. 🧭
-> 🗼 Faro · 1 a 5 equipos · 2,5 UF/mes
-> 🚢 Estrecho · 6 a 15 equipos · 6,5 UF/mes
-> 🌊 Cabo de Hornos · 16 a 30 equipos · 12 UF/mes
+> 🗼 Faro · 5 a 10 equipos · 4,9 UF/mes
+> 🚢 Estrecho · 11 a 20 equipos · 9,9 UF/mes · con monitoreo remoto
+> 🌊 Cabo de Hornos · 21 a 40 equipos · 18,9 UF/mes · 2 visitas y monitoreo en vivo
 > 🧭 Expedición · a medida
-> Valores + IVA, contrato anual con pago mensual. Desliza para ver qué incluye cada uno.
+> Todos con visita de mantención mensual. Valores + IVA, contrato anual con pago mensual. Desliza para ver qué incluye cada uno.
 > 👉 «PLAN» por DM.
 > #PlanesTI #PuntaArenas #Magallanes #SoporteTI #EmpresasChile
 
-**P04 · Convenio S.O.S**
-> ¿No necesitas un plan, pero sí a alguien cuando algo falla? 🛟
-> S.O.S Libre: firmas sin costo y pagas solo cuando lo usas, a tarifa preferente.
-> S.O.S Prioritario: 1,5 UF/mes con 1 hora incluida y prioridad máxima.
-> 👉 «SOS» por DM y te enviamos el convenio.
-> #ConvenioSOS #ServicioTécnico #PuntaArenas #Pymes
+**P04 · Convenio Vecino**
+> ¿Tienes un almacén, una verdulería, una peluquería o un food truck? Esto es para ti. 🏪
+> Con el Convenio Vecino tienes tu hora técnica todos los meses por 1,2 UF: la impresora de boletas, el POS, el WiFi del local o el computador de la facturación. Si no la usas, se guarda hasta 3 meses.
+> Sin contrato anual. Menos de $1.700 al día.
+> 👉 Escribe «VECINO» por DM.
+> #NegocioDeBarrio #Almacén #Emprendedores #PuntaArenas #Magallanes #ServicioTécnico
 
 **P05 · 5 señales**
 > 5 señales de que tu empresa ya necesita soporte TI. ¿Cuántas marcaste? Cuéntanos en los comentarios 👇
@@ -198,7 +215,7 @@ Cada caption: gancho en la primera línea, valor, llamado a la acción con palab
 
 **P07 · Preventiva vs urgencia**
 > Lo barato sale caro. La mantención preventiva se agenda; la urgencia llega sola, en el peor momento y con un costo sorpresa.
-> Todos nuestros planes incluyen mantención programada.
+> Todos nuestros planes incluyen una visita de mantención al mes.
 > 👉 «PLAN» por DM.
 > #MantenciónPreventiva #SoporteTI #Pymes
 
@@ -254,7 +271,8 @@ Cada caption: gancho en la primera línea, valor, llamado a la acción con palab
 
 1. Confirmar precios, horas incluidas y tiempos de respuesta que realmente pueden cumplir.
 2. Confirmar si ofrecen el **diagnóstico sin costo** (P12 lo promete).
-3. Reservar el usuario de Instagram y pasarme el definitivo (si no es `@ti.magallanes`).
-4. Número de WhatsApp para el enlace de la bio.
-5. Vectorizar el logo (o redibujarlo si van a registrar la marca).
-6. Después: web en Astro sobre la base de Molly Inc, con la calculadora por número de equipos.
+3. Definir qué significa "monitoreo en vivo" en la práctica (herramienta RMM, horario de atención de alertas) antes de venderlo.
+4. Usuario de Instagram confirmado: `@ti.magallanes`.
+5. Número de WhatsApp para el enlace de la bio.
+6. Vectorizar el logo (o redibujarlo si van a registrar la marca).
+7. Después: web en Astro sobre la base de Molly Inc, con la calculadora por número de equipos.

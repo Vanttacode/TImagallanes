@@ -31,10 +31,10 @@ const stories = [
       box(`${L};top:1420px`, `<div class="b s">Te respondemos con el plan que te corresponde.</div>`),
   },
   {
-    id: 's03-sos',
+    id: 's03-vecino',
     theme: 'mag',
-    html: svg(1080, 1920, ill.lifering(600, 1260, 1.0)) +
-      box(`${L};top:300px`, `${T('¿Se cayó algo?', 'x1', 'font-size:128px')}<div class="b" style="margin-top:30px">PC, impresora, celular o expendedora. Con el Convenio S.O.S tienes atención prioritaria.</div><div style="margin-top:44px"><span class="btn k">Escríbenos ahora</span></div>`),
+    html: svg(1080, 1920, `<rect y="1540" width="1080" height="380" fill="#B5006C"/>${ill.shop(560, 1570, 0.78)}`) +
+      box(`${L};top:300px`, `<span class="pill">Negocios de barrio</span>${T('¿Tienes un negocio chico?', 'x3', 'margin-top:30px')}<div class="b" style="margin-top:30px">Con el ${cfg.vecino.nombre} tienes tu hora técnica todos los meses por ${uf(cfg.vecino.uf)} UF.</div><div style="margin-top:44px"><span class="btn k">Escribe «VECINO»</span></div>`),
   },
   {
     id: 's04-tip',
@@ -58,7 +58,7 @@ const hl = (id, bg, inner) => ({
 });
 const highlights = [
   hl('h01-planes', '#050507', ill.lighthouse(540, 900, 0.95)),
-  hl('h02-sos', '#FF0099', ill.lifering(540, 540, 1.3)),
+  hl('h02-vecino', '#FF0099', ill.shop(540, 860, 0.95, 'VECINO')),
   hl('h03-servicios', '#00E5FF', ill.laptop(540, 700, 1.6)),
   hl('h04-equipos', '#050507', ill.vending(470, 900, 1.1) + ill.pos(760, 900, 0.95)),
   hl('h05-tips', '#EFFCFF', `<circle cx="540" cy="540" r="330" fill="#FF0099"/><g transform="translate(540 540) scale(15) translate(-12 -12)"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" fill="#fff"/><path d="M9.7 17l4.6 0" stroke="#FF0099" stroke-width="1.2"/></g>`),

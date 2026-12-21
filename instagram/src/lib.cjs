@@ -291,6 +291,35 @@ ill.disks = (x, y, s = 1) => {
 
 ill.cloud = (x, y, s = 1, col = '#fff') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-160 60 Q-230 60 -230 0 Q-230 -70 -150 -70 Q-130 -150 -40 -150 Q50 -150 70 -80 Q170 -100 190 -10 Q240 0 230 60 Z" fill="${col}"/><path d="M40 60 L230 60 Q240 0 190 -10 Q170 -100 70 -80 Q60 -110 40 -125Z" fill="#000" opacity=".1"/></g>`;
 
+
+// Local de barrio (almacén / verdulería)
+ill.shop = (x, y, s = 1, label = 'ALMACÉN') => {
+  const fruit = (cx, cy, cols) => Array.from({ length: 7 }, (_, k) => `<circle cx="${cx + (k % 4) * 26 + (k > 3 ? 13 : 0)}" cy="${cy - (k > 3 ? 22 : 0)}" r="14" fill="${cols[k % cols.length]}"/>`).join('');
+  const crate = (cx, cy, cols) => `<g>${fruit(cx + 14, cy - 40, cols)}<rect x="${cx}" y="${cy - 40}" width="120" height="40" rx="4" fill="#8a5a2b"/><rect x="${cx}" y="${cy - 40}" width="120" height="8" fill="#b07a40"/><rect x="${cx + 60}" y="${cy - 40}" width="60" height="40" fill="#000" opacity=".18"/></g>`;
+  const stripes = Array.from({ length: 10 }, (_, k) => `<rect x="${-360 + k * 72}" y="-520" width="72" height="90" fill="${k % 2 ? '#fff' : '#FF0099'}"/><circle cx="${-324 + k * 72}" cy="-430" r="36" fill="${k % 2 ? '#fff' : '#FF0099'}"/>`).join('');
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+  <ellipse cx="30" cy="8" rx="420" ry="26" fill="#000" opacity=".35"/>
+  <rect x="-340" y="-640" width="680" height="640" fill="#1d2030"/>
+  <rect x="120" y="-640" width="220" height="640" fill="#000" opacity=".22"/>
+  <rect x="-340" y="-640" width="680" height="14" fill="#00E5FF" opacity=".55"/>
+  <rect x="-260" y="-610" width="520" height="80" rx="10" fill="#050507"/>
+  <text x="0" y="-553" text-anchor="middle" font-family="U" font-weight="800" font-size="46" fill="#00E5FF" letter-spacing="4">${label}</text>
+  ${stripes}
+  <path d="M-360 -520 L360 -520 L360 -480 L-360 -480Z" fill="#000" opacity=".12"/>
+  <rect x="-300" y="-370" width="320" height="250" rx="8" fill="#0a1d26"/>
+  <rect x="-300" y="-370" width="320" height="250" rx="8" fill="#00E5FF" opacity=".16"/>
+  <path d="M-300 -370 L-180 -370 L-300 -200Z" fill="#fff" opacity=".1"/>
+  <rect x="-300" y="-180" width="320" height="10" fill="#2a2d3a"/>
+  ${fruit(-270, -196, ['#FF0099', '#ff9f1c'])}${fruit(-120, -196, ['#3ddc84', '#a8f0c0'])}
+  <rect x="70" y="-390" width="190" height="390" rx="8" fill="#101219"/>
+  <rect x="90" y="-370" width="150" height="170" rx="6" fill="#00E5FF" opacity=".22"/>
+  <circle cx="225" cy="-180" r="9" fill="#FF0099"/>
+  <line x1="130" y1="-370" x2="165" y2="-330" stroke="#9aa0ae" stroke-width="3"/><line x1="200" y1="-370" x2="165" y2="-330" stroke="#9aa0ae" stroke-width="3"/>
+  <rect x="105" y="-332" width="120" height="44" rx="8" fill="#FF0099"/><text x="165" y="-302" text-anchor="middle" font-family="I" font-weight="800" font-size="22" fill="#fff">ABIERTO</text>
+  ${crate(-330, 0, ['#ff9f1c', '#ffb347'])}${crate(-200, 0, ['#FF0099', '#ff4fb8'])}${crate(-70, 0, ['#3ddc84', '#7ee8a8'])}
+  </g>`;
+};
+
 // Isotipo de marca (imagen)
 const iso = (x, y, w, extra = '') => `<img src="${ISO}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;${extra}">`;
 
