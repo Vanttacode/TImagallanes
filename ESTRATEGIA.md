@@ -112,7 +112,7 @@ Regla comercial: cuando un Vecino crece a 5 equipos o usa más de 3 horas al mes
 
 ## 4. Perfil de Instagram
 
-- **Usuario**: `@ti.magallanes` (alternativas si está tomado: `@timagallanes`, `@ti.magallanes.cl`).
+- **Usuario**: `@timagallanes`.
 - **Nombre** (campo buscable): `TI Magallanes · Soporte TI empresas`
 - **Categoría**: Servicio de informática.
 - **Bio** (150 caracteres):
@@ -332,7 +332,7 @@ Estos reels son los mejores candidatos para publicidad pagada: R1 y R4 con objet
 1. Confirmar precios, horas incluidas y tiempos de respuesta que realmente pueden cumplir.
 2. Confirmar si ofrecen el **diagnóstico sin costo** (P12 lo promete).
 3. Definir qué significa "monitoreo en vivo" en la práctica (herramienta RMM, horario de atención de alertas) antes de venderlo.
-4. Usuario de Instagram confirmado: `@ti.magallanes`.
+4. Usuario de Instagram confirmado: `@timagallanes`.
 5. Número de WhatsApp para el enlace de la bio.
 6. Vectorizar el logo (o redibujarlo si van a registrar la marca).
 7. Después: web en Astro sobre la base de Molly Inc, con la calculadora por número de equipos.

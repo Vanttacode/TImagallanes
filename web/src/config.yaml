@@ -22,8 +22,8 @@ metadata:
         height: 628
     type: website
   twitter:
-    handle: '@ti.magallanes'
-    site: '@ti.magallanes'
+    handle: '@timagallanes'
+    site: '@timagallanes'
     cardType: summary_large_image
 
 i18n:

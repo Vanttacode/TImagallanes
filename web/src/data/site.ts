@@ -7,8 +7,8 @@ export const SITE_DATA = {
   // TODO: número de WhatsApp definitivo en formato internacional sin "+", ej. 56912345678
   whatsapp: '56972774502',
   telefono: '+56 9 7277 4502',
-  instagram: 'https://instagram.com/ti.magallanes',
-  igDm: 'https://ig.me/m/ti.magallanes',
+  instagram: 'https://instagram.com/timagallanes',
+  igDm: 'https://ig.me/m/timagallanes',
   handle: cfg.handle,
   ciudad: cfg.ciudad,
   razonSocial: 'Molly Inc',

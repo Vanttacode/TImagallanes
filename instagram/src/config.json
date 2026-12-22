@@ -1,6 +1,6 @@
 {
   "_nota": "Edita estos valores y ejecuta `node instagram/src/render.cjs` para regenerar todas las gráficas.",
-  "handle": "@ti.magallanes",
+  "handle": "@timagallanes",
   "web": "timagallanes.cl",
   "ciudad": "Punta Arenas",
   "uf": 41600,
