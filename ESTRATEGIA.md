@@ -248,6 +248,66 @@ Cada caption: gancho en la primera línea, valor, llamado a la acción con palab
 > 👉 «DIAGNÓSTICO» por DM.
 > #DiagnósticoTI #PuntaArenas #Pymes #SoporteTI
 
+### Reels para dueños y gerentes
+
+Los archivos están en `instagram/out/reels/`. Son 4 reels en formato 1080×1920, de 20 a 21 segundos, **sin audio**: al subirlos, agrega un audio en tendencia desde Instagram a volumen bajo.
+
+Todos parten con un gancho que le habla directo a quien paga las cuentas (plata, riesgo y tiempo) y cierran con el faro y una palabra clave para escribir por DM. Publica uno por semana, el jueves a las 19:30.
+
+**R1 · "¿Cuánto te cuesta una hora con los computadores caídos?"** (venta, 20 s)
+
+| Tiempo | Pantalla |
+|---|---|
+| 0–3,4 s | **Gancho** y alerta "SIN CONEXIÓN" parpadeando |
+| 3,4–8,2 s | La cuenta: 10 personas paradas × 2 horas = 20 horas de sueldo pagadas sin trabajar |
+| 8,2–11,6 s | "Y eso sin contar…": clientes que no atendiste, boletas que no emitiste, correos que no salieron |
+| 11,6–14,6 s | "Una sola caída cuesta más que un plan al mes." |
+| 14,6–17,6 s | Plan Faro: 4,9 UF al mes con lo que incluye |
+| 17,6–20 s | CTA «DIAGNÓSTICO» |
+
+> ¿Hiciste alguna vez la cuenta? 10 personas paradas por 2 horas = 20 horas pagadas sin trabajar 💸 Una caída cuesta más que un plan al mes. Escribe «DIAGNÓSTICO» y revisamos tu oficina sin costo.
+> #SoporteTI #PuntaArenas #Pymes
+
+**R2 · "Tu sobrino no es tu área de TI."** (humor y venta, 20 s)
+
+| Tiempo | Pantalla |
+|---|---|
+| 0–3,2 s | **Gancho** "(aunque sepa mucho de computadores)" |
+| 3,2–14,6 s | 3 preguntas: ¿quién te contesta un lunes a las 9? · ¿dónde están tus respaldos? · ¿quién tiene las claves? |
+| 14,6–17,4 s | "¿No supiste responder?" → plan Estrecho, 9,9 UF |
+| 17,4–20 s | CTA «PLAN» |
+
+> Todos tenemos un sobrino que "sabe de computadores" 😅 Pero tu empresa necesita respuestas a estas 3 preguntas. Escribe «PLAN» y te recomendamos el justo para tus equipos.
+> #TI #Empresas #PuntaArenas
+
+**R3 · "Si mañana te roban el notebook, ¿pierdes la empresa?"** (informativo, 21 s)
+
+| Tiempo | Pantalla |
+|---|---|
+| 0–3,4 s | **Gancho** con un notebook que tiembla |
+| 3,4–6,4 s | "Facturas. Clientes. Contratos. Contabilidad." |
+| 6,4–13,4 s | La regla 3-2-1: 3 copias, 2 soportes, 1 fuera de la oficina |
+| 13,4–18,6 s | "¿Cuándo fue la última vez que probaste tu respaldo?" y "un respaldo que no se prueba no es un respaldo" |
+| 18,6–21 s | Guardar y CTA «DIAGNÓSTICO» |
+
+> La pregunta que ningún dueño quiere hacerse 😬 Aplica la regla 3-2-1 y prueba tus respaldos. Guárdalo y escribe «DIAGNÓSTICO»: los revisamos sin costo.
+> #Respaldos #Ciberseguridad #Pymes
+
+**R4 · "Tu área de TI completa por menos que un sueldo."** (venta, 21 s)
+
+| Tiempo | Pantalla |
+|---|---|
+| 0–3,2 s | **Gancho** |
+| 3,2–8,4 s | Contratar un informático: sueldo y leyes sociales, vacaciones, una sola persona. "Y si renuncia, empiezas de cero." |
+| 8,4–14,4 s | Plan Estrecho: un equipo completo, visita mensual, monitoreo y respuesta en 2 h por 9,9 UF |
+| 14,4–18,2 s | "Sin vacaciones. Sin licencias. Sin renuncias." |
+| 18,2–21 s | CTA «PLAN» |
+
+> Contratar a un informático o tener un equipo completo por 9,9 UF al mes 🤔 Haz la comparación. Escribe «PLAN» y te la armamos con tus números.
+> #OutsourcingTI #Empresas #PuntaArenas
+
+Estos reels son los mejores candidatos para publicidad pagada: R1 y R4 con objetivo "Mensajes".
+
 ### Pauta pagada (Meta Ads), desde la semana 2
 
 - **Presupuesto**: $5.000 a $8.000 diarios (~$150.000–$240.000 al mes).
