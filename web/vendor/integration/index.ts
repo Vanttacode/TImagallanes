@@ -27,6 +27,9 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
 
         const rawJsonConfig = (await loadConfig(_themeConfig)) as Config;
         const { SITE, I18N, METADATA, APP_BLOG, UI, ANALYTICS } = configBuilder(rawJsonConfig);
+        // TI Magallanes: dominio e indexación por variables de entorno (Vercel).
+        if (process.env.SITE_URL) SITE.site = process.env.SITE_URL.replace(/\/$/, '');
+        if (METADATA?.robots) METADATA.robots.index = process.env.INDEXABLE === 'true';
 
         updateConfig({
           site: SITE.site,
@@ -89,7 +92,9 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
             cfg.integrations?.find((e) => e?.name === '@astrojs/sitemap') !== undefined;
           const sitemapExists = fs.existsSync(sitemapFile);
 
-          if (hasIntegration && sitemapExists) {
+          // Si robots.txt lo genera una página (src/pages/robots.txt.ts), no tocarlo.
+          const robotsFromPage = fs.existsSync(new URL('../src/pages/robots.txt.ts', publicDir));
+          if (hasIntegration && sitemapExists && !robotsFromPage) {
             const robotsTxt = fs.readFileSync(robotsTxtFile, { encoding: 'utf8', flag: 'a+' });
             const sitemapUrl = new URL(sitemapName, String(new URL(cfg.base, cfg.site)));
             const pattern = /^Sitemap:(.*)$/m;

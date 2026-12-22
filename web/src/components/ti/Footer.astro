@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
       <a class="ig" href={SITE_DATA.instagram} target="_blank" rel="noopener"><Icon name="tabler:brand-instagram" /> {SITE_DATA.handle}</a>
     </div>
     <div>
-      <h4>Planes</h4>
+      <p class="fh">Planes</p>
       <ul>
         {cfg.planes.map((p) => <li><a href="/#planes">{p.nombre} · {p.equipos}</a></li>)}
         <li><a href="/#planes">{cfg.aMedida.nombre} · a medida</a></li>
@@ -21,12 +21,14 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h4>Empresa</h4>
+      <p class="fh">Empresa</p>
       <ul>
         <li><a href="/#servicios">Servicios</a></li>
         <li><a href="/#monitoreo">Monitoreo</a></li>
         <li><a href="/#proceso">Cómo trabajamos</a></li>
         <li><a href="/#preguntas">Preguntas frecuentes</a></li>
+        <li><a href="/guias">Guías</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
         <li><a href="/#contacto">Contacto</a></li>
       </ul>
     </div>
@@ -42,10 +44,10 @@ const year = new Date().getFullYear();
   .tag{color:var(--muted);margin-top:18px;max-width:360px;font-size:15px}
   .ig{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:20px;text-decoration:none;font-weight:700;color:var(--cyan)}
   .ig svg{width:22px;height:22px}
-  h4{font-family:var(--b);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+  .fh{font-family:var(--b);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:16px}
   ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   ul a{text-decoration:none;color:var(--muted);font-size:15px}
   ul a:hover{color:#fff}
-  .legal{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:#6f7787}
+  .legal{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:#8a92a2}
   @media (max-width:760px){.grid{grid-template-columns:1fr}}
 </style>

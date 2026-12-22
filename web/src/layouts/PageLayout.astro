@@ -5,11 +5,13 @@ import Footer from '~/components/ti/Footer.astro';
 import type { MetaData } from '~/types';
 export interface Props {
   metadata?: MetaData;
+  schema?: object[];
+  markdown?: string;
 }
-const { metadata } = Astro.props;
+const { metadata, schema, markdown } = Astro.props;
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} schema={schema} markdown={markdown}>
   <Header />
   <main id="contenido"><slot /></main>
   <Footer />

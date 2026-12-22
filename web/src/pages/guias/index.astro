@@ -1,0 +1,35 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getGuias, fecha } from '~/data/guias';
+import { migas, abs } from '~/data/schema';
+const guias = await getGuias();
+const crumbs = [{ name: 'Guías', path: '/guias' }];
+const blog = { '@type': 'Blog', name: 'Guías de TI Magallanes', inLanguage: 'es-CL', blogPost: guias.map((g) => ({ '@type': 'BlogPosting', headline: g.data.title, url: abs('/guias/' + g.id), datePublished: g.data.publishedAt.toISOString() })) };
+const metadata = { title: 'Guías de informática para empresas en Punta Arenas', description: 'Guías claras para dueños y gerentes: cuánto cuesta el soporte TI, respaldos, fallas, POS y cámaras, y cuándo externalizar la informática.' };
+---
+<Layout metadata={metadata} schema={[blog, migas(crumbs)]}>
+  <section class="sec top"><div class="wrap">
+    <nav class="cr" aria-label="Migas de pan"><a href="/">Inicio</a> / <span aria-current="page">Guías</span></nav>
+    <span class="eyebrow">Guías para dueños y gerentes</span>
+    <h1 class="h2">Informática clara,<br /><span class="mag">sin tecnicismos.</span></h1>
+    <p class="lede">Lo que nos preguntan las empresas de Magallanes antes de ordenar su TI, con números concretos.</p>
+    <div class="grid">{guias.map((g) => (
+      <article class="card">
+        <h2><a href={`/guias/${g.id}`}>{g.data.title}</a></h2>
+        <p>{g.data.description}</p>
+        <time datetime={g.data.publishedAt.toISOString()}>{fecha(g.data.publishedAt)}</time>
+      </article>
+    ))}</div>
+  </div></section>
+</Layout>
+<style>
+  .top{padding-top:140px}
+  .cr{font-size:14px;color:var(--muted);margin-bottom:24px}.cr a{text-decoration:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:48px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+  .card:hover{border-color:rgba(0,229,255,.4)}
+  .card h2{font-size:20px;line-height:1.25}
+  .card a{text-decoration:none}.card a::after{content:'';position:absolute;inset:0}
+  .card p{color:var(--muted);font-size:15px}
+  .card time{margin-top:auto;font-size:13px;color:#7d8596}
+</style>

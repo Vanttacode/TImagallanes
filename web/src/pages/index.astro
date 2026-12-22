@@ -9,6 +9,9 @@ import Monitoreo from '~/components/ti/Monitoreo.astro';
 import Proceso from '~/components/ti/Proceso.astro';
 import FAQ from '~/components/ti/FAQ.astro';
 import Contacto from '~/components/ti/Contacto.astro';
+import Resumen from '~/components/ti/Resumen.astro';
+import { FAQ as PREGUNTAS } from '~/data/faq';
+import { faqPage } from '~/data/schema';
 
 const metadata = {
   title: 'TI Magallanes — Soporte TI para empresas en Punta Arenas',
@@ -16,8 +19,9 @@ const metadata = {
 };
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} schema={[faqPage(PREGUNTAS)]}>
   <Hero />
+  <Resumen />
   <Costo />
   <Planes />
   <Vecino />

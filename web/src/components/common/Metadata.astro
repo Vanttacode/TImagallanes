@@ -112,6 +112,5 @@ if (schemaType === 'Article' && publishDate) {
 <!-- El componente de AstroSeo se mantiene, gestionando las metaetiquetas -->
 <AstroSeo {...{ ...seoProps, openGraph: await adaptOpenGraphImages(seoProps?.openGraph, Astro.site) }} />
 
-<!-- Se inyecta el script de Structured Data para Google -->
-<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
 

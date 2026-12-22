@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import Prose from '~/components/ti/Prose.astro';
+import { getGuias, fecha, type Guia } from '~/data/guias';
+import { articulo, faqPage, migas } from '~/data/schema';
+import { waLink } from '~/data/site';
+
+export async function getStaticPaths() {
+  const guias = await getGuias();
+  return guias.map((g) => ({ params: { slug: g.id }, props: { g, guias } }));
+}
+const { g, guias } = Astro.props as { g: Guia; guias: Guia[] };
+const { Content } = await render(g);
+const d = g.data;
+const path = '/guias/' + g.id;
+const crumbs = [{ name: 'Guías', path: '/guias' }, { name: d.title, path }];
+const otras = guias.filter((x) => x.id !== g.id).slice(0, 3);
+const schema = [articulo({ title: d.title, description: d.description, path, publishedAt: d.publishedAt, updatedAt: d.updatedAt, keywords: d.keywords }), migas(crumbs), ...(d.faq.length ? [faqPage(d.faq)] : [])];
+const metadata = { title: d.title, description: d.description, openGraph: { type: 'article' } };
+---
+<Layout metadata={metadata} schema={schema} markdown={path + '.md'}>
+  <article class="sec top"><div class="wrap narrow">
+    <nav class="cr" aria-label="Migas de pan"><a href="/">Inicio</a> / <a href="/guias">Guías</a></nav>
+    <span class="eyebrow">Guía</span>
+    <h1>{d.title}</h1>
+    <p class="meta">TI Magallanes · <time datetime={d.publishedAt.toISOString()}>{fecha(d.publishedAt)}</time></p>
+    <p class="ans"><strong>Respuesta corta</strong>{d.resumen}</p>
+    <Prose><Content /></Prose>
+    {d.faq.length > 0 && (
+      <section class="faq" aria-labelledby="faq-t">
+        <h2 id="faq-t">Preguntas frecuentes</h2>
+        {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </section>
+    )}
+    <div class="cta">
+      <p><strong>¿Quieres saber cómo está la informática de tu empresa?</strong> Hacemos un diagnóstico sin costo y te decimos qué es urgente y qué puede esperar.</p>
+      <a class="btn" href={waLink(`Hola, leí la guía "${d.title}" y quiero un diagnóstico sin costo.`)} target="_blank" rel="noopener">Pedir diagnóstico sin costo</a>
+    </div>
+    <nav class="more" aria-label="Otras guías"><h2>Otras guías</h2><ul>{otras.map((o) => <li><a href={`/guias/${o.id}`}>{o.data.title}</a></li>)}</ul></nav>
+  </div></article>
+</Layout>
+<style>
+  .top{padding-top:140px}
+  .narrow{max-width:860px}
+  .cr{font-size:14px;color:var(--muted);margin-bottom:24px}.cr a{text-decoration:none}
+  h1{font-size:clamp(30px,4.4vw,48px);margin-top:20px}
+  .meta{color:var(--muted);font-size:14px;margin-top:16px}
+  .ans{margin:28px 0 36px;border-left:4px solid var(--cyan);background:var(--card);padding:18px 22px;border-radius:0 16px 16px 0;font-size:18px;color:#e9edf3}
+  .ans strong{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+  .faq{margin-top:56px}.faq h2,.more h2{font-size:24px;margin-bottom:16px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-top:10px}
+  summary{cursor:pointer;padding:18px 0;font-weight:700;color:#fff}
+  details p{color:var(--muted);padding-bottom:18px}
+  .cta{margin-top:56px;background:linear-gradient(135deg,#1a0b16,#0b1a20);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:18px;justify-items:start}
+  .cta p{color:#d8dee8}
+  .more{margin-top:56px}.more ul{list-style:none;padding:0;display:grid;gap:10px}.more a{color:var(--cyan)}
+</style>

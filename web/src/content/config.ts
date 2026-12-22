@@ -65,6 +65,21 @@ const postCollection = defineCollection({
   }),
 });
 
+const guias = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/guias' }),
+  schema: z.object({
+    title: z.string().max(70),
+    description: z.string().max(170),
+    resumen: z.string(),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    keywords: z.array(z.string()).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   post: postCollection,
+  guias,
 };

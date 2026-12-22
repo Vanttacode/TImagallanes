@@ -51,7 +51,7 @@ const badges: Record<string, string[]> = {
       <a class="btn cyan" href="#contacto">Cotizar Expedición</a>
     </article>
     <div class="extras reveal">
-      <h4>¿Te pasas por poco? Suma sin cambiar de plan</h4>
+      <p class="xh">¿Te pasas por poco? Suma sin cambiar de plan</p>
       <div class="chips">
         {cfg.extras.map(([t, v]) => <span><strong>{uf(v as number)} UF</strong> {t}</span>)}
       </div>
@@ -92,7 +92,7 @@ const badges: Record<string, string[]> = {
   .ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-top:16px}
   .ex li{align-items:center}
   .extras{margin-top:40px;text-align:center}
-  .extras h4{font-family:var(--b);font-size:15px;color:var(--muted);font-weight:600}
+  .extras .xh{font-family:var(--b);font-size:15px;color:var(--muted);font-weight:600}
   .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
   .chips span{padding:10px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:#cfd5df}
   .chips strong{color:#fff;margin-right:4px}
