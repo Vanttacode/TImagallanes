@@ -1,0 +1,13 @@
+<section class="fr" aria-label="Nuestra idea">
+  <svg class="rings" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {[0, 1, 2, 3, 4, 5, 6].map((k) => <ellipse cx="600" cy="300" rx={200 + k * 90} ry={80 + k * 40} />)}
+  </svg>
+  <span class="glow" style="width:640px;height:360px;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a3d8f;opacity:.6"></span>
+  <p class="wrap reveal">Cualquiera puede arreglar un computador.<br /><span class="fx">Lo difícil es que no se vuelva a caer.</span></p>
+</section>
+<style>
+  .fr{position:relative;padding:170px 0;overflow:hidden;text-align:center}
+  .rings{position:absolute;inset:0;width:100%;height:100%}
+  .rings ellipse{fill:none;stroke:rgba(80,120,255,.13)}
+  p{position:relative;z-index:1;font-family:var(--h);font-weight:500;font-size:clamp(28px,4.4vw,56px);letter-spacing:-.045em;line-height:1.1;color:#fff;text-wrap:balance}
+</style>

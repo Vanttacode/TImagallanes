@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+const nodos = [
+  { t: 'Computadores', d: 'Escritorio y notebooks', i: 'tabler:device-laptop', s: 'Todos los planes', x: 6, y: 8 },
+  { t: 'Impresoras', d: 'Oficina y boletas', i: 'tabler:printer', s: 'Todos los planes', x: 4, y: 58 },
+  { t: 'Celulares', d: 'Corporativos', i: 'tabler:device-mobile', s: 'Desde Estrecho', x: 36, y: 80 },
+  { t: 'Red y WiFi', d: 'Router, firewall, cableado', i: 'tabler:wifi', s: 'Cabo de Hornos', x: 70, y: 76 },
+  { t: 'POS y cámaras', d: 'Cajas y seguridad', i: 'tabler:cash-register', s: 'Equipo especial', x: 74, y: 28 },
+  { t: 'Expendedoras', d: 'Máquinas vending', i: 'tabler:building-store', s: 'Equipo especial', x: 70, y: 2 },
+];
+---
+<section class="sec cb" id="cobertura">
+  <div class="wrap">
+    <span class="sec-n">06 · Cobertura</span>
+    <h2 class="h2 reveal">Si se enchufa,<br /><span class="fx">lo mantenemos.</span></h2>
+    <p class="lede reveal">Computadores, impresoras, celulares, redes y también equipos especiales: máquinas expendedoras, POS y cámaras. Un solo proveedor para todo lo que tu negocio necesita encendido.</p>
+    <div class="map reveal">
+      <svg class="orb" viewBox="0 0 600 600" aria-hidden="true">
+        {[0, 30, 60, 90, 120, 150].map((r) => <ellipse cx="300" cy="300" rx="280" ry="110" transform={`rotate(${r} 300 300)`} />)}
+      </svg>
+      <div class="core"><img src="/iso.webp" alt="" width="64" height="64" /></div>
+      <ul>
+        {nodos.map((n) => (
+          <li style={`left:${n.x}%;top:${n.y}%`}>
+            <div class="nh"><span class="mono">{n.s}</span><Icon name={n.i} /></div>
+            <p class="nt">{n.t}</p><p class="nd">{n.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .cb .wrap{position:relative}
+  .map{position:relative;height:560px;margin-top:48px}
+  .orb{position:absolute;left:50%;top:50%;width:560px;height:560px;transform:translate(-50%,-50%);animation:rot 80s linear infinite}
+  .orb ellipse{fill:none;stroke:rgba(80,120,255,.22);stroke-width:1}
+  @keyframes rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#141a2c,#07080b);border:1px solid var(--line2);box-shadow:0 0 80px 10px rgba(10,61,143,.7),0 0 0 14px rgba(0,229,255,.04)}
+  .core img{width:60px;height:auto}
+  ul{list-style:none;margin:0;padding:0}
+  li{position:absolute;width:220px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(16,18,25,.88);backdrop-filter:blur(6px)}
+  .nh{display:flex;justify-content:space-between;align-items:center}
+  .nh .mono{font-size:10px}
+  .nh :global(svg){width:18px;height:18px;color:var(--cyan)}
+  .nt{font-weight:600;color:#fff;margin-top:6px;font-size:15px}
+  .nd{font-size:13px;color:var(--dim)}
+  @media (max-width:900px){.map{height:auto}.orb,.core{display:none}ul{display:grid;grid-template-columns:1fr 1fr;gap:12px}li{position:static;width:auto}}
+  @media (max-width:520px){ul{grid-template-columns:1fr}}
+</style>

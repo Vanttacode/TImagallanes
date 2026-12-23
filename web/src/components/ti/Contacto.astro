@@ -1,33 +1,33 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { SITE_DATA, cfg } from '~/data/site';
-const rangos = ['1 o 2 equipos', '3 o 4 equipos', ...cfg.planes.map((p) => p.equipos), cfg.aMedida.equipos];
+const rangos = ['1 o 2', '3 o 4', '5 a 10', '11 a 20', '21 a 40', 'Más de 40'];
+const temas = ['Equipos lentos', 'Respaldos', 'Impresoras', 'Red y WiFi', 'POS o expendedoras', 'Otro'];
 ---
-<section class="ct" id="contacto">
+<section class="sec ct" id="contacto">
   <div class="wrap grid">
-    <div class="reveal">
-      <span class="eyebrow dark">Diagnóstico sin costo</span>
-      <h2>Te decimos qué tienes<br />y qué necesitas.</h2>
-      <p class="sub">Vamos a tu empresa o local, revisamos tus equipos y te dejamos un informe con lo urgente. Sin compromiso.</p>
+    <div class="reveal l">
+      <span class="eyebrow">09 · Diagnóstico sin costo</span>
+      <h2 class="h2">Agenda tu<br /><span class="fx">diagnóstico.</span></h2>
+      <p class="lede">Vamos a tu empresa o local, revisamos equipos, red, impresoras y respaldos, y te dejamos un informe con lo urgente. Sin compromiso.</p>
       <ul class="pts">
         <li><Icon name="tabler:brand-whatsapp" /> <a href={`https://wa.me/${SITE_DATA.whatsapp}`} target="_blank" rel="noopener">{SITE_DATA.telefono}</a></li>
-        <li><Icon name="tabler:map-pin" /> {SITE_DATA.ciudad} y alrededores</li>
         <li><Icon name="tabler:brand-instagram" /> <a href={SITE_DATA.instagram} target="_blank" rel="noopener">{SITE_DATA.handle}</a></li>
-        <li><Icon name="tabler:receipt" /> Facturamos como Molly Inc</li>
+        <li><Icon name="tabler:map-pin" /> {SITE_DATA.ciudad} y alrededores</li>
+        <li><Icon name="tabler:receipt" /> Facturamos como {SITE_DATA.razonSocial}</li>
       </ul>
+      <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="st" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs><circle cx="50" cy="50" r="46" /><text><textPath href="#st">DIAGNÓSTICO · SIN COSTO · EN TERRENO · </textPath></text></svg><span></span></div>
     </div>
-    <form class="form reveal" id="lead" data-wa={SITE_DATA.whatsapp} data-ig={SITE_DATA.igDm}>
-      <label>Tu nombre<input name="nombre" required autocomplete="name" /></label>
-      <label>Empresa o negocio<input name="empresa" required autocomplete="organization" /></label>
-      <div class="two">
-        <label>Comuna<input name="comuna" value={SITE_DATA.ciudad} /></label>
-        <label>Equipos
-          <select name="equipos">{rangos.map((r) => <option>{r}</option>)}</select>
-        </label>
+    <form class="form card reveal" id="lead" data-wa={SITE_DATA.whatsapp} data-ig={SITE_DATA.igDm}>
+      <div class="f"><label class="mono" for="f-n">01 · Tu nombre</label><input id="f-n" name="nombre" required autocomplete="name" placeholder="Nombre y apellido" /></div>
+      <div class="f"><label class="mono" for="f-e">02 · Empresa o negocio</label><input id="f-e" name="empresa" required autocomplete="organization" placeholder="Ej: Ferretería del Estrecho" /></div>
+      <fieldset class="f"><legend class="mono">03 · Computadores</legend><div class="chips">{rangos.map((r, i) => <label><input type="radio" name="equipos" value={r} checked={i === 2} /><span>{r}</span></label>)}</div></fieldset>
+      <fieldset class="f"><legend class="mono">04 · Qué te preocupa</legend><div class="chips">{temas.map((t) => <label><input type="checkbox" name="tema" value={t} /><span>{t}</span></label>)}</div></fieldset>
+      <div class="f"><label class="mono" for="f-m">05 · Detalle (opcional)</label><input id="f-m" name="mensaje" placeholder="Ej: la impresora de boletas falla y no tenemos respaldos" /></div>
+      <div class="act">
+        <button class="btn" type="submit"><Icon name={SITE_DATA.whatsapp ? 'tabler:brand-whatsapp' : 'tabler:send'} /> Pedir diagnóstico</button>
+        <p class="note" id="lead-note" role="status">{SITE_DATA.whatsapp ? 'Se abrirá WhatsApp con tu mensaje listo.' : 'Copiaremos tu mensaje y abriremos Instagram.'}</p>
       </div>
-      <label>¿Qué te está pasando? (opcional)<textarea name="mensaje" rows="3" placeholder="Ej: la impresora de boletas falla y no tenemos respaldos"></textarea></label>
-      <button class="btn dark" type="submit"><Icon name={SITE_DATA.whatsapp ? 'tabler:brand-whatsapp' : 'tabler:send'} /> Pedir diagnóstico</button>
-      <p class="note" id="lead-note" role="status">{SITE_DATA.whatsapp ? 'Se abrirá WhatsApp con tu mensaje listo para enviar.' : 'Copiaremos tu mensaje y abriremos el chat de Instagram para que lo pegues.'}</p>
     </form>
   </div>
 </section>
@@ -36,12 +36,10 @@ const rangos = ['1 o 2 equipos', '3 o 4 equipos', ...cfg.planes.map((p) => p.equ
   f?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(f);
-    const msg = `Hola TI Magallanes, quiero un diagnóstico sin costo.\nNombre: ${d.get('nombre')}\nEmpresa: ${d.get('empresa')}\nComuna: ${d.get('comuna')}\nEquipos: ${d.get('equipos')}${d.get('mensaje') ? `\nDetalle: ${d.get('mensaje')}` : ''}`;
+    const temas = d.getAll('tema').join(', ');
+    const msg = `Hola TI Magallanes, quiero un diagnóstico sin costo.\nNombre: ${d.get('nombre')}\nEmpresa: ${d.get('empresa')}\nComputadores: ${d.get('equipos')}${temas ? `\nMe preocupa: ${temas}` : ''}${d.get('mensaje') ? `\nDetalle: ${d.get('mensaje')}` : ''}`;
     const wa = f.dataset.wa;
-    if (wa) {
-      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-      return;
-    }
+    if (wa) { window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); return; }
     try { await navigator.clipboard.writeText(msg); } catch {}
     const n = document.getElementById('lead-note');
     if (n) n.textContent = 'Mensaje copiado. Pégalo en el chat de Instagram que se abrió.';
@@ -49,21 +47,33 @@ const rangos = ['1 o 2 equipos', '3 o 4 equipos', ...cfg.planes.map((p) => p.equ
   });
 </script>
 <style>
-  .ct{background:var(--cyan);color:var(--ink);padding:120px 0}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-  h2{color:var(--ink);font-size:clamp(36px,5vw,60px);font-weight:900;margin-top:22px}
-  .sub{font-size:19px;margin-top:20px;max-width:520px;color:#073640}
-  .pts{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:12px;font-weight:600}
-  .pts li{display:flex;align-items:center;gap:10px}
-  .pts svg{width:22px;height:22px}
-  .form{background:#fff;border-radius:28px;padding:32px;display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(0,60,80,.5)}
-  label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#1a1d26}
-  input,select,textarea{font:inherit;font-weight:500;font-size:16px;padding:14px 16px;border-radius:14px;border:1.5px solid #d6dde4;background:#f7fafc;color:#1a1d26;width:100%}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mag);background:#fff}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .form .btn{width:100%;margin-top:6px}
-  .note{font-size:13px;color:#5d6577;text-align:center}
-  @media (max-width:960px){.grid{grid-template-columns:1fr}}
-  @media (max-width:520px){.two{grid-template-columns:1fr}.form{padding:22px}}
-  @media (max-width:760px){.ct{padding:84px 0}}
+  .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+  .pts{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
+  .pts li{display:flex;gap:10px;align-items:center;color:#d6d4cd;font-size:15px}
+  .pts :global(svg){width:20px;height:20px;color:var(--cyan)}
+  .pts a{text-decoration:none}
+  .stamp{position:relative;width:130px;height:130px;margin-top:40px;animation:spin 40s linear infinite}
+  .stamp svg{position:absolute;inset:0}
+  .stamp circle{fill:#0b1020;stroke:rgba(0,229,255,.6);stroke-width:1.2}
+  .stamp text{font-family:var(--m);font-size:8.6px;letter-spacing:.14em;fill:var(--cyan)}
+  .stamp span{position:absolute;left:50%;top:50%;width:40px;height:6px;margin:-3px -20px;background:var(--cyan);border-radius:3px;transform:rotate(-12deg);box-shadow:0 10px 0 -1px rgba(0,229,255,.5)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .form{padding:8px 24px 24px;background:rgba(13,15,21,.9)}
+  .f{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);margin:0;border-inline:0;border-top:0}
+  fieldset.f{padding:16px 0}
+  legend.mono{float:left;width:170px;margin-right:16px}
+  fieldset.f .chips{grid-column:2}
+  .f .mono{font-size:11px}
+  input:not([type=radio]):not([type=checkbox]){width:100%;background:#0b0d12;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;color:#fff;font:inherit;font-size:15px}
+  input::placeholder{color:#5d6370}
+  input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.15)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;padding:8px 14px;border-radius:99px;border:1px solid var(--line2);font-size:14px;cursor:pointer;color:#d6d4cd;transition:.15s}
+  .chips input:checked + span{background:var(--ice);color:#07080b;border-color:var(--ice)}
+  .chips input:focus-visible + span{outline:2px solid var(--cyan);outline-offset:2px}
+  .act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+  .note{font-size:13px;color:var(--dim)}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}.stamp{display:none}}
+  @media (max-width:600px){.f{grid-template-columns:1fr;gap:10px}legend.mono{float:none;width:auto;margin:0 0 10px}fieldset.f .chips{grid-column:auto}}
 </style>

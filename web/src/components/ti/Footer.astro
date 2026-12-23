@@ -23,9 +23,9 @@ const year = new Date().getFullYear();
     <div>
       <p class="fh">Empresa</p>
       <ul>
-        <li><a href="/#servicios">Servicios</a></li>
-        <li><a href="/#monitoreo">Monitoreo</a></li>
-        <li><a href="/#proceso">Cómo trabajamos</a></li>
+        <li><a href="/#diagnostico">Diagnóstico rápido</a></li>
+        <li><a href="/#como">Cómo trabajamos</a></li>
+        <li><a href="/#cobertura">Qué cubrimos</a></li>
         <li><a href="/#preguntas">Preguntas frecuentes</a></li>
         <li><a href="/guias">Guías</a></li>
         <li><a href="/llms.txt">llms.txt</a></li>
@@ -39,15 +39,16 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <style>
-  footer{background:var(--ink2);border-top:1px solid var(--line);padding:80px 0 40px}
+  footer{border-top:1px solid var(--line);padding:72px 0 36px;background:rgba(7,8,11,.6)}
   .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
-  .tag{color:var(--muted);margin-top:18px;max-width:360px;font-size:15px}
-  .ig{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:20px;text-decoration:none;font-weight:700;color:var(--cyan)}
-  .ig svg{width:22px;height:22px}
-  .fh{font-family:var(--b);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+  .tag{color:var(--muted);margin-top:18px;max-width:360px;font-size:14px}
+  .ig{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:16px;text-decoration:none;font-size:14px;color:#d6d4cd}
+  .ig:hover{color:var(--cyan)}
+  .ig svg{width:19px;height:19px;color:var(--cyan)}
+  .fh{font-family:var(--m);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
   ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  ul a{text-decoration:none;color:var(--muted);font-size:15px}
+  ul a{text-decoration:none;color:#c9c7c0;font-size:14px}
   ul a:hover{color:#fff}
-  .legal{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:#8a92a2}
+  .legal{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:#7b818d}
   @media (max-width:760px){.grid{grid-template-columns:1fr}}
 </style>

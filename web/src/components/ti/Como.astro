@@ -1,0 +1,87 @@
+---
+import { Icon } from 'astro-icon/components';
+import { cfg } from '~/data/site';
+const hornos = cfg.planes[2];
+---
+<section class="sec co" id="como">
+  <div class="wrap">
+    <span class="sec-n">05 · Cómo trabajamos</span>
+    <h2 class="h2 reveal">Tres compromisos.<br /><span class="fx">Un solo responsable.</span></h2>
+    <div class="bento">
+      <article class="card b1 reveal">
+        <p class="mono cy">01 · Visita mensual</p>
+        <h3>Prevenir, no apagar incendios.</h3>
+        <div class="sheet" aria-hidden="true">
+          <p class="mono">Informe de visita · mes 03</p>
+          <ul>
+            <li><span class="okk">✓</span> Limpieza y revisión de 12 equipos</li>
+            <li><span class="okk">✓</span> Actualizaciones al día</li>
+            <li><span class="wr">!</span> Disco del PC de bodega al 91%</li>
+            <li><span class="okk">✓</span> Respaldo restaurado con éxito</li>
+            <li><span class="okk">✓</span> Impresora: cambio de rodillo</li>
+          </ul>
+          <p class="fine mono">Ejemplo de informe</p>
+        </div>
+      </article>
+      <article class="card b2 reveal">
+        <p class="mono cy">02 · Respuesta garantizada</p>
+        <h3>Escribes, respondemos, resolvemos.</h3>
+        <ol class="flow">
+          <li><span class="dot"><Icon name="tabler:brand-whatsapp" /></span>Aviso</li>
+          <li><span class="dot"><Icon name="tabler:device-desktop-analytics" /></span>Remoto</li>
+          <li><span class="dot"><Icon name="tabler:car" /></span>Terreno</li>
+          <li class="on"><span class="dot"><Icon name="tabler:check" /></span>Resuelto</li>
+        </ol>
+      </article>
+      <article class="card b3 reveal">
+        <p class="mono cy">03 · Monitoreo</p>
+        <h3>Nos enteramos antes que tú.</h3>
+        <dl>
+          <div><dt>09:12 disco PC-07</dt><dd class="wr">Alerta</dd></div>
+          <div><dt>09:13 técnico asignado</dt><dd>TI-Mag</dd></div>
+          <div><dt>11:40 disco reemplazado</dt><dd class="cy">OK</dd></div>
+        </dl>
+        <p class="fine">Remoto desde Estrecho · en vivo en {hornos.nombre}</p>
+      </article>
+      <article class="card b4 reveal">
+        <div class="key"><span>Un WhatsApp</span></div>
+        <p class="mono">Un solo número para todo: PC, impresora, WiFi o POS</p>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  .co .wrap{position:relative}
+  .bento{display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
+  .card{padding:22px 24px;overflow:hidden;position:relative}
+  .card h3{font-size:clamp(19px,1.8vw,22px);margin-top:10px}
+  .b1{grid-row:span 2;background:linear-gradient(180deg,rgba(0,229,255,.06),rgba(255,255,255,.01) 40%)}
+  .sheet{margin:22px -6px -40px;background:#f2f0ea;color:#07080b;border-radius:10px 10px 0 0;padding:18px 18px 52px;transform:rotate(-1.5deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+  .sheet .mono{color:#6f7684;font-size:10.5px}
+  .sheet ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;font-size:14px}
+  .sheet li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dedbd2;padding-bottom:8px}
+  .okk,.wr{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+  .okk{background:#c7f6fc;color:#005a66}
+  .wr{background:#ffd6ec;color:#8a0052}
+  .fine{font-size:12px;color:var(--dim);margin-top:12px}
+  .flow{list-style:none;margin:30px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+  .flow::before{content:'';position:absolute;left:12%;right:12%;top:22px;height:1px;background:linear-gradient(90deg,var(--line2),var(--cyan))}
+  .flow li{display:grid;justify-items:center;gap:10px;font-size:13px;color:#c9c7c0;position:relative}
+  .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#141722;border:1px solid var(--line2)}
+  .dot :global(svg){width:20px;height:20px;color:#c9c7c0}
+  .flow .on .dot{background:#0b3a66;border-color:var(--cyan);box-shadow:0 0 30px -4px var(--cyan)}
+  .flow .on .dot :global(svg){color:var(--cyan)}
+  .flow .on{color:#fff}
+  .b3 dl{margin:18px 0 0;display:grid}
+  .b3 dl div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-family:var(--m);font-size:12px}
+  .b3 dt{color:#c9c7c0}.b3 dd{margin:0}
+  .b3 dd.wr{background:none;color:var(--mag);width:auto;height:auto;font-size:12px}
+  .b3 dd.cy{color:var(--cyan)}
+  .bento{grid-template-areas:'a b b' 'a c d';grid-template-columns:1fr .9fr .9fr}
+  .b1{grid-area:a}.b2{grid-area:b}.b3{grid-area:c}.b4{grid-area:d}
+  .b4{display:grid;place-items:center;text-align:center;gap:18px;background:radial-gradient(60% 60% at 50% 40%,rgba(10,61,143,.6),transparent)}
+  .key{padding:20px 30px;border-radius:14px;background:linear-gradient(180deg,#2a2e3a,#14161e);border:1px solid var(--line2);box-shadow:0 8px 0 #07080b,0 20px 40px -10px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.15)}
+  .key span{font-family:var(--h);font-size:22px;letter-spacing:-.03em;color:#fff}
+  .b4 .mono{font-size:10.5px;max-width:26ch}
+  @media (max-width:900px){.bento{grid-template-areas:'a' 'b' 'c' 'd';grid-template-columns:1fr}.sheet{margin-bottom:-30px}}
+</style>

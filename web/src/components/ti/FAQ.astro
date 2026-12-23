@@ -1,35 +1,33 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { FAQ } from '~/data/faq';
-const qs = FAQ.map((f) => [f.q, f.a]);
 ---
-<section class="sec" id="preguntas">
+<section class="sec fq" id="preguntas">
   <div class="wrap grid">
     <div class="reveal">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2 class="h2">Lo que siempre<br />nos preguntan.</h2>
-      <p class="lede">¿Tienes otra duda? Escríbenos por Instagram o WhatsApp y te respondemos en el día.</p>
+      <span class="eyebrow">08 · Preguntas frecuentes</span>
+      <h2 class="h2">Lo que siempre<br /><span class="fx">nos preguntan.</span></h2>
+      <p class="lede">¿Otra duda? Escríbenos por WhatsApp o Instagram y te respondemos en el día.</p>
     </div>
     <div class="list reveal">
-      {qs.map(([q, a], i) => (
+      {FAQ.map((f, i) => (
         <details open={i === 0}>
-          <summary>{q}<Icon name="tabler:plus" /></summary>
-          <p>{a}</p>
+          <summary><span class="mono">0{i + 1}</span>{f.q}<Icon name="tabler:plus" /></summary>
+          <p>{f.a}</p>
         </details>
       ))}
     </div>
   </div>
 </section>
 <style>
-  .h2{font-size:clamp(32px,4.2vw,54px)}
-  .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
-  .list{display:grid;gap:10px}
-  details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 24px;transition:border-color .2s}
-  details[open]{border-color:rgba(0,229,255,.35)}
-  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:700;font-size:17px;color:#fff}
+  .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:36px 1fr 22px;gap:10px;align-items:center;padding:20px 0;font-weight:600;color:#fff;font-size:16px}
   summary::-webkit-details-marker{display:none}
-  summary svg{width:22px;height:22px;flex:none;color:var(--cyan);transition:transform .2s}
-  details[open] summary svg{transform:rotate(45deg)}
-  details p{color:var(--muted);padding:0 0 22px;font-size:15px}
-  @media (max-width:960px){.grid{grid-template-columns:1fr;gap:40px}}
+  summary .mono{font-size:11px}
+  summary :global(svg){width:20px;height:20px;color:var(--cyan);transition:transform .2s}
+  details[open] summary :global(svg){transform:rotate(45deg)}
+  details p{color:var(--muted);padding:0 0 20px 46px;font-size:15px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr;gap:32px}}
 </style>

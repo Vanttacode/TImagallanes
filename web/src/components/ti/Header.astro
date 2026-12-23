@@ -2,11 +2,10 @@
 import Logo from './Logo.astro';
 import { Icon } from 'astro-icon/components';
 const links = [
+  ['Diagnóstico', '/#diagnostico'],
+  ['Cómo trabajamos', '/#como'],
+  ['Cobertura', '/#cobertura'],
   ['Planes', '/#planes'],
-  ['Convenio Vecino', '/#vecino'],
-  ['Servicios', '/#servicios'],
-  ['Monitoreo', '/#monitoreo'],
-  ['Preguntas', '/#preguntas'],
   ['Guías', '/guias'],
 ];
 ---
@@ -19,7 +18,7 @@ const links = [
         <li class="m-cta"><a class="btn" href="/#contacto">Diagnóstico sin costo</a></li>
       </ul>
     </nav>
-    <a class="btn cta" href="/#contacto">Diagnóstico sin costo</a>
+    <a class="btn ghost cta" href="/#contacto">Diagnóstico sin costo</a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><Icon name="tabler:menu-2" /></button>
   </div>
 </header>
@@ -37,24 +36,24 @@ const links = [
 </script>
 <style>
   .hd{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
-  .hd.scrolled,.hd.open{background:rgba(5,5,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-  .row{display:flex;align-items:center;gap:28px;height:76px}
-  nav{margin-left:auto}
-  ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-  ul a{text-decoration:none;font-weight:600;font-size:15px;color:#cfd5df;transition:color .15s}
+  .hd.scrolled,.hd.open{background:rgba(7,8,11,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+  .row{display:flex;align-items:center;gap:28px;height:72px}
+  nav{margin-inline:auto}
+  ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  ul a{text-decoration:none;font-family:var(--m);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9b0bc;transition:color .15s}
   ul a:hover{color:#fff}
   .m-cta{display:none}
-  .cta{padding:11px 20px;font-size:15px}
+  .cta{padding:10px 18px;font-size:14px}
   .burger{display:none;background:none;border:0;color:#fff;padding:8px;margin-left:auto;cursor:pointer}
-  .burger svg{width:28px;height:28px}
+  .burger svg{width:26px;height:26px}
   @media (max-width:1020px){
     .cta{display:none}
     .burger{display:block}
-    nav{position:absolute;top:76px;left:0;right:0;background:rgba(5,5,7,.97);border-bottom:1px solid var(--line);display:none}
+    nav{position:absolute;top:72px;left:0;right:0;background:rgba(7,8,11,.97);border-bottom:1px solid var(--line);display:none}
     .hd.open nav{display:block}
     ul{flex-direction:column;gap:0;padding:12px 24px 24px}
-    ul a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
+    ul a{display:block;padding:16px 0;font-size:14px;border-bottom:1px solid var(--line)}
     .m-cta{display:block;margin-top:18px}
-    .m-cta a{display:flex;border:0;color:#fff}
+    .m-cta a{display:flex;border:0;color:#07080b;font-family:var(--b);letter-spacing:0;text-transform:none;font-size:16px}
   }
 </style>

@@ -1,101 +1,75 @@
 ---
 import { Icon } from 'astro-icon/components';
-import faro from '~/assets/ill/faro.svg?raw';
-import estrecho from '~/assets/ill/estrecho.svg?raw';
-import hornos from '~/assets/ill/hornos.svg?raw';
-import expedicion from '~/assets/ill/expedicion.svg?raw';
 import { cfg, uf, clp, waLink } from '~/data/site';
-const arts: Record<string, string> = { faro, estrecho, hornos };
-const badges: Record<string, string[]> = {
-  faro: ['1 visita/mes'],
-  estrecho: ['1 visita/mes', 'Monitoreo remoto'],
-  hornos: ['2 visitas/mes', 'Monitoreo en vivo'],
-};
+const V = cfg.vecino;
+const tags: Record<string, string> = { faro: '1 visita/mes', estrecho: 'Monitoreo remoto', hornos: 'Monitoreo en vivo' };
 ---
-<section class="sec plans" id="planes">
+<section class="sec pl" id="planes">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">Planes TI Empresas · desde {cfg.planesDesde} equipos</span>
-      <h2 class="h2">Planes con nombre<br />de <span class="cy">Magallanes.</span></h2>
-      <p class="lede">Todos incluyen visita de mantención todos los meses y soporte remoto ilimitado. Elige según cuántos equipos tienes. {cfg.notaPrecios}</p>
-    </div>
+    <span class="sec-n">07 · Planes</span>
+    <h2 class="h2 reveal">Planes con nombre<br /><span class="fx">de Magallanes.</span></h2>
+    <p class="lede reveal">Todos incluyen una visita de mantención al mes y soporte remoto ilimitado. Eliges según cuántos equipos tienes. {cfg.notaPrecios}</p>
     <div class="grid">
       {cfg.planes.map((p) => (
-        <article class={`plan reveal ${p.popular ? 'pop' : ''}`}>
-          {p.popular && <span class="ribbon">Más elegido</span>}
-          <div class="art" set:html={arts[p.id]} />
-          <div class="body">
-            <div class="badges">{badges[p.id].map((b) => <span>{b}</span>)}</div>
-            <h3>{p.nombre}</h3>
-            <p class="eq">{p.equipos} · {p.para}</p>
-            <div class="price"><strong>{uf(p.uf)}</strong><span>UF/mes<br /><small>+ IVA</small></span></div>
-            <p class="clp">{'≈ ' + clp(p.uf)} + IVA al mes</p>
-            <p class="promesa">{p.promesa}</p>
-            <ul>
-              {p.incluye.map((i) => <li><Icon name="tabler:check" /><span>{i}</span></li>)}
-            </ul>
-            <p class="hx">Hora en terreno adicional: {uf(p.horaExtra)} UF</p>
-            <a class={`btn ${p.popular ? '' : 'ghost'}`} href={waLink(`Hola, me interesa el plan ${p.nombre} (${p.equipos}).`)} target="_blank" rel="noopener">Quiero el plan {p.nombre}</a>
-          </div>
+        <article class={`card plan reveal ${p.popular ? 'pop' : ''}`}>
+          <div class="top"><span class="mono">{p.equipos}</span>{p.popular ? <span class="badge">Más elegido</span> : <span class="mono cy">{tags[p.id]}</span>}</div>
+          <h3>{p.nombre}</h3>
+          <p class="para">{p.para}</p>
+          <p class="price"><strong>{uf(p.uf)}</strong> <span>UF/mes + IVA</span></p>
+          <p class="clp mono">≈ {clp(p.uf)} + IVA</p>
+          <ul>{p.incluye.map((i) => <li><Icon name="tabler:check" />{i}</li>)}</ul>
+          <p class="hx mono">Hora en terreno extra: {uf(p.horaExtra)} UF</p>
+          <a class={`btn ${p.popular ? '' : 'ghost'}`} href={waLink(`Hola, me interesa el plan ${p.nombre} (${p.equipos}).`)} target="_blank" rel="noopener">Quiero el plan {p.nombre}</a>
         </article>
       ))}
     </div>
-    <article class="exp reveal">
-      <div class="art" set:html={expedicion} />
-      <div class="body">
-        <span class="eyebrow">A medida</span>
+    <div class="row2">
+      <article class="card exp reveal">
+        <p class="mono cy">A medida · {cfg.aMedida.equipos}</p>
         <h3>{cfg.aMedida.nombre}</h3>
-        <p class="eq">{cfg.aMedida.para}. Armamos el plan contigo después del diagnóstico.</p>
-        <ul class="ex">{cfg.aMedida.ejemplos.map((e) => <li><Icon name="tabler:compass" />{e}</li>)}</ul>
-      </div>
-      <a class="btn cyan" href="#contacto">Cotizar Expedición</a>
-    </article>
-    <div class="extras reveal">
-      <p class="xh">¿Te pasas por poco? Suma sin cambiar de plan</p>
-      <div class="chips">
-        {cfg.extras.map(([t, v]) => <span><strong>{uf(v as number)} UF</strong> {t}</span>)}
-      </div>
+        <p class="para">{cfg.aMedida.para}. Armamos el plan contigo después del diagnóstico.</p>
+        <ul class="ex">{cfg.aMedida.ejemplos.map((e) => <li>{e}</li>)}</ul>
+        <a class="btn ghost" href="#contacto">Cotizar {cfg.aMedida.nombre}</a>
+      </article>
+      <article class="card vec reveal" id="vecino">
+        <p class="mono mg">{V.para}</p>
+        <h3>{V.nombre}</h3>
+        <p class="para">Para el almacén, la verdulería, la peluquería o el food truck: tu hora técnica reservada todos los meses, sin contrato anual.</p>
+        <p class="price"><strong>{uf(V.uf)}</strong> <span>UF/mes + IVA · ≈ {clp(V.uf)}</span></p>
+        <ul class="ex">{V.incluye.slice(0, 4).map((e) => <li>{e}</li>)}</ul>
+        <p class="hx mono">Una hora suelta sin convenio: {uf(V.horaSinConvenio)} UF</p>
+        <a class="btn magb" href={waLink('Hola, quiero el Convenio Vecino para mi negocio.')} target="_blank" rel="noopener">Quiero el Convenio Vecino</a>
+      </article>
     </div>
+    <p class="extras mono reveal">¿Te pasas por poco? {cfg.extras.map(([t, v]) => `${t}: ${uf(v as number)} UF`).join(' · ')}</p>
   </div>
 </section>
 <style>
-  .plans{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;align-items:stretch}
-  .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
-  .plan.pop{border:2px solid var(--mag);box-shadow:0 30px 80px -30px rgba(255,0,153,.45)}
-  .ribbon{position:absolute;top:18px;right:18px;z-index:2;background:var(--mag);color:#fff;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
-  .art{height:200px;display:grid;place-items:end center;padding:24px 24px 0;background:radial-gradient(110% 100% at 50% 100%,#0f3240 0%,#0b0c11 72%);overflow:hidden}
-  .art :global(svg){height:100%;width:auto;max-width:100%}
-  .body{padding:28px 30px 32px;display:flex;flex-direction:column;flex:1}
-  .badges{display:flex;gap:8px;flex-wrap:wrap}
-  .badges span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(0,229,255,.1);color:var(--cyan)}
-  .pop .badges span{background:rgba(255,0,153,.12);color:#ff5cbf}
-  h3{font-size:30px;margin-top:16px}
-  .eq{color:var(--muted);font-size:15px;margin-top:6px}
-  .price{display:flex;align-items:flex-end;gap:10px;margin-top:24px}
-  .price strong{font-family:var(--h);font-weight:900;font-size:64px;line-height:.9;color:#fff;letter-spacing:-.03em}
-  .price span{font-weight:700;font-size:15px;line-height:1.2;color:#fff;padding-bottom:4px}
-  .price small{color:var(--muted);font-weight:600}
-  .clp{color:var(--muted);font-size:14px;margin-top:8px}
-  .promesa{margin-top:18px;font-weight:600;color:#fff}
-  ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:11px}
-  li{display:flex;gap:10px;font-size:15px;color:#d8dee8;line-height:1.45}
-  li svg{width:20px;height:20px;color:var(--cyan);flex:none;margin-top:1px}
-  .pop li svg{color:var(--mag)}
-  .hx{margin-top:auto;padding-top:22px;font-size:13px;color:#7d8596}
-  .plan .btn{margin-top:18px;width:100%}
-  .exp{margin-top:22px;display:grid;grid-template-columns:220px 1fr auto;align-items:center;gap:32px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px 36px 20px 20px}
-  .exp .art{height:200px;border-radius:20px;place-items:center;padding:20px}
-  .exp .body{padding:0}
-  .exp .eyebrow{justify-self:start;width:fit-content}
-  .exp h3{margin-top:12px}
-  .ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-top:16px}
-  .ex li{align-items:center}
-  .extras{margin-top:40px;text-align:center}
-  .extras .xh{font-family:var(--b);font-size:15px;color:var(--muted);font-weight:600}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
-  .chips span{padding:10px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:#cfd5df}
-  .chips strong{color:#fff;margin-right:4px}
-  @media (max-width:1020px){.grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.exp{grid-template-columns:1fr;padding:20px;text-align:left}.exp .body{padding:0 8px}.exp .btn{margin:0 8px 12px}}
-  @media (max-width:560px){.ex{grid-template-columns:1fr}}
+  .pl .wrap{position:relative}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+  .plan{padding:24px;display:flex;flex-direction:column;gap:12px}
+  .plan.pop{border-color:rgba(0,229,255,.4);background:linear-gradient(180deg,rgba(0,229,255,.07),rgba(255,255,255,.01) 45%);box-shadow:0 0 60px -30px var(--cyan)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .top .mono{font-size:11px}
+  .badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--cyan);color:#07080b}
+  h3{font-size:28px}
+  .para{font-size:14px;color:var(--muted)}
+  .price{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+  .price strong{font-family:var(--h);font-weight:500;font-size:46px;letter-spacing:-.05em;color:#fff;line-height:1}
+  .price span{font-size:13px;color:var(--muted)}
+  .clp{font-size:11px;margin-top:-6px}
+  ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+  .plan li{display:flex;gap:10px;font-size:14px;color:#d6d4cd;line-height:1.45}
+  .plan li :global(svg){flex:none;width:17px;height:17px;color:var(--cyan);margin-top:2px}
+  .hx{font-size:10.5px;margin-top:auto;padding-top:10px}
+  .plan .btn,.row2 .btn{align-self:flex-start}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .exp,.vec{padding:24px;display:flex;flex-direction:column;gap:12px}
+  .vec{border-color:rgba(255,0,153,.3);background:linear-gradient(180deg,rgba(255,0,153,.06),rgba(255,255,255,.01) 50%)}
+  .mg{color:var(--mag)}
+  .ex li{font-size:14px;color:#d6d4cd;padding-left:16px;position:relative}
+  .ex li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+  .vec .ex li::before{background:var(--mag)}
+  .extras{margin-top:22px;font-size:11px;text-align:center}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 </style>

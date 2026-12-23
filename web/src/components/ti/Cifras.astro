@@ -1,0 +1,34 @@
+---
+import { cfg, clp, clpExact, uf } from '~/data/site';
+const [faro, estrecho, hornos] = cfg.planes;
+const pct = Math.round(((faro.uf * cfg.uf) / cfg.tecnicoInterno) * 100);
+---
+<section class="sec cf" id="costo">
+  <div class="wrap">
+    <span class="sec-n">03 · La cuenta</span>
+    <h2 class="h2 reveal">Un técnico de planta cuesta lo mismo <span class="dim">esté o no pasando algo.</span> <span class="fx">Un plan, no.</span></h2>
+    <div class="grid reveal">
+      <div class="st"><p class="n">{clpExact(cfg.tecnicoInterno).replace('.000.000', ' M').replace(/\.(\d)00\.000$/, ',$1 M')}</p><p class="l">al mes cuesta un técnico con contrato</p><div class="tr"><span style="width:100%" class="mg"></span></div><p class="src mono">Referencial · sueldo, leyes y herramientas</p></div>
+      <div class="st"><p class="n">{uf(faro.uf)} <small>UF</small></p><p class="l">plan {faro.nombre}, con visita mensual</p><div class="tr"><span style={`width:${pct}%`}></span></div><p class="src mono">≈ {clp(faro.uf)} + IVA · {pct}% del técnico</p></div>
+      <div class="st"><p class="n">4h<span class="sl">/</span>2h<span class="sl">/</span>1h</p><p class="l">tiempo máximo de respuesta según tu plan</p><div class="tr"><span style="width:25%"></span></div><p class="src mono">Horas hábiles · críticas en 30 min</p></div>
+      <div class="st"><p class="n">1×</p><p class="l">visita de mantención todos los meses</p><div class="tr"><span style="width:50%"></span></div><p class="src mono">En todos los planes · 2× en {hornos.nombre}</p></div>
+    </div>
+  </div>
+</section>
+<style>
+  .cf .wrap{position:relative}
+  h2{max-width:20ch}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .st{padding:30px 22px 30px 0;display:grid;gap:10px;align-content:start}
+  .st+.st{border-left:1px solid var(--line);padding-left:22px}
+  .n{font-family:var(--h);font-size:clamp(30px,3.2vw,46px);white-space:nowrap;letter-spacing:-.05em;line-height:1;color:#fff;background:linear-gradient(180deg,#fff,#a9b0bc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sl{opacity:.35;margin:0 .08em}
+  .n small{font-size:.45em;letter-spacing:0}
+  .l{font-size:14px;color:#d6d4cd}
+  .tr{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;max-width:180px}
+  .tr span{display:block;height:100%;background:var(--cyan);border-radius:4px}
+  .tr span.mg{background:var(--mag)}
+  .src{font-size:10.5px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.st:nth-child(3){border-left:0;padding-left:0}.st:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}.st+.st{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+</style>

@@ -6,23 +6,21 @@ const guias = (await getGuias()).slice(0, 3);
 ---
 <section class="res" aria-label="En pocas palabras">
   <div class="wrap in">
-    <p class="ans"><strong>En pocas palabras</strong>{RESUMEN}</p>
+    <p class="ans"><span class="mono cy">En pocas palabras</span>{RESUMEN}</p>
     <div class="g">
-      <p class="k">Guías para dueños y gerentes</p>
-      <ul>{guias.map((g) => <li><a href={`/guias/${g.id}`}>{g.data.title}</a></li>)}</ul>
-      <a class="all" href="/guias">Ver todas las guías →</a>
+      <p class="mono">Guías para dueños y gerentes</p>
+      <ul>{guias.map((g) => <li><a href={`/guias/${g.id}`}>{g.data.title} →</a></li>)}</ul>
     </div>
   </div>
 </section>
 <style>
-  .res{background:var(--ink2);border-block:1px solid var(--line);padding:56px 0}
-  .in{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
-  .ans{border-left:4px solid var(--cyan);padding:6px 0 6px 22px;font-size:18px;color:#dfe5ee;max-width:72ch}
-  .ans strong{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
-  .k{font-weight:700;color:#fff}
-  ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
-  li a{color:#c8d0dc;text-decoration:none;border-bottom:1px solid var(--line)}
-  li a:hover{color:var(--cyan)}
-  .all{display:inline-block;margin-top:16px;color:var(--mag);font-weight:700;text-decoration:none}
-  @media (max-width:900px){.in{grid-template-columns:1fr;gap:28px}}
+  .res{padding:72px 0 0}
+  .in{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;background:rgba(13,15,21,.7)}
+  .ans{font-size:16px;color:#d6d4cd}
+  .ans .mono{display:block;margin-bottom:10px;font-size:11px}
+  .g .mono{font-size:11px}
+  ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  a{text-decoration:none;font-size:14px;color:#d6d4cd}
+  a:hover{color:var(--cyan)}
+  @media (max-width:860px){.in{grid-template-columns:1fr}}
 </style>
