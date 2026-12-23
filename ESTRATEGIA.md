@@ -175,14 +175,14 @@ Cada caption: gancho en la primera línea, valor, llamado a la acción con palab
 > Somos TI Magallanes: mantención y reparación de computadores, celulares, impresoras y equipos especiales (sí, también máquinas expendedoras) para empresas de Punta Arenas.
 > Empresas desde 5 equipos: planes con visita de mantención mensual. Negocios de barrio: Convenio Vecino, tu hora técnica por 1,2 UF al mes.
 > 👉 Escríbenos «PLAN» por DM y te decimos cuánto costaría para tu empresa.
-> #PuntaArenas #Magallanes #SoporteTI #PymesChile #Informática #EmpresasMagallanes
+> #puntaarenas #magallanes #soporteti #pymeschile #informática #empresasmagallanes
 
 **P02 · Técnico interno vs plan**
 > ¿Contratar un técnico o externalizar? Hicimos la cuenta.
 > Un técnico con contrato cuesta cerca de $1,1 millones al mes, y cuando se va de vacaciones nadie cubre. Un plan TI te da un equipo completo, con visita de mantención mensual, desde 4,9 UF al mes.
 > Guarda este post para tu próxima reunión de presupuesto. 📌
 > 👉 «PLAN» por DM.
-> #OutsourcingTI #PuntaArenas #CostosEmpresa #Pymes #SoporteTI
+> #outsourcingti #puntaarenas #costosempresa #pymes #soporteti
 
 **P03 · Planes**
 > Elige tu ruta. 🧭
@@ -192,61 +192,61 @@ Cada caption: gancho en la primera línea, valor, llamado a la acción con palab
 > 🧭 Expedición · a medida
 > Todos con visita de mantención mensual. Valores + IVA, contrato anual con pago mensual. Desliza para ver qué incluye cada uno.
 > 👉 «PLAN» por DM.
-> #PlanesTI #PuntaArenas #Magallanes #SoporteTI #EmpresasChile
+> #planesti #puntaarenas #magallanes #soporteti #empresaschile
 
 **P04 · Convenio Vecino**
 > ¿Tienes un almacén, una verdulería, una peluquería o un food truck? Esto es para ti. 🏪
 > Con el Convenio Vecino tienes tu hora técnica todos los meses por 1,2 UF: la impresora de boletas, el POS, el WiFi del local o el computador de la facturación. Si no la usas, se guarda hasta 3 meses.
 > Sin contrato anual. Menos de $1.700 al día.
 > 👉 Escribe «VECINO» por DM.
-> #NegocioDeBarrio #Almacén #Emprendedores #PuntaArenas #Magallanes #ServicioTécnico
+> #negociodebarrio #almacén #emprendedores #puntaarenas #magallanes #serviciotécnico
 
 **P05 · 5 señales**
 > 5 señales de que tu empresa ya necesita soporte TI. ¿Cuántas marcaste? Cuéntanos en los comentarios 👇
 > Si fueron 2 o más, tu empresa ya está pagando por no tener TI: en tiempo, estrés y urgencias.
 > 👉 «DIAGNÓSTICO» por DM.
-> #TipsTI #Pymes #PuntaArenas #Productividad
+> #tipsti #pymes #puntaarenas #productividad
 
 **P06 · Respaldos 3-2-1**
 > Si mañana se quema tu PC, ¿qué pierdes? 💾
 > La regla 3-2-1: 3 copias, 2 medios distintos, 1 fuera de la oficina. Y lo más importante: probar que se pueden restaurar.
 > Guárdalo y compártelo con quien lleva la contabilidad. 📌
-> #Respaldos #Ciberseguridad #TipsTI #PuntaArenas
+> #respaldos #ciberseguridad #tipsti #puntaarenas
 
 **P07 · Preventiva vs urgencia**
 > Lo barato sale caro. La mantención preventiva se agenda; la urgencia llega sola, en el peor momento y con un costo sorpresa.
 > Todos nuestros planes incluyen una visita de mantención al mes.
 > 👉 «PLAN» por DM.
-> #MantenciónPreventiva #SoporteTI #Pymes
+> #mantenciónpreventiva #soporteti #pymes
 
 **P08 · Así se ve tu soporte**
 > Así se ve tener soporte TI: respondemos por WhatsApp, resolvemos remoto cuando se puede, vamos a tu oficina cuando hace falta, y cada mes te llega un informe claro. 📊
 > (Imágenes de ejemplo.)
 > 👉 «PLAN» por DM.
-> #SoporteTI #ServicioAlCliente #PuntaArenas
+> #soporteti #servicioalcliente #puntaarenas
 
 **P09 · Equipos especiales**
 > Tu máquina expendedora también tiene soporte. 🥤
 > Expendedoras, POS, cámaras y relojes control: si se enchufa, lo mantenemos. Cada hora detenida es venta perdida.
 > 👉 Escríbenos por DM.
-> #MáquinasExpendedoras #POS #PuntaArenas #ServicioTécnico
+> #máquinasexpendedoras #pos #puntaarenas #serviciotécnico
 
 **P10 · Mito del sobrino**
 > "Mi sobrino sabe de computadores." 😅
 > Seguro que sí. Pero tu empresa necesita contrato, respaldos, documentación y factura. Déjalo que disfrute el asado.
 > Etiqueta a alguien que tiene un "sobrino que sabe" 👇
-> #HumorOficina #Pymes #PuntaArenas #SoporteTI
+> #humoroficina #pymes #puntaarenas #soporteti
 
 **P11 · Celulares de empresa**
 > El celular de empresa es la puerta más fácil de abrir. 🔒
 > 5 ajustes que todo celular corporativo necesita. Guárdalo y revisa los de tu equipo hoy.
 > En el plan Estrecho incluimos hasta 10 celulares corporativos.
-> #Ciberseguridad #Celulares #TipsTI #PuntaArenas
+> #ciberseguridad #celulares #tipsti #puntaarenas
 
 **P12 · Diagnóstico sin costo**
 > El primer paso es gratis: vamos a tu oficina, revisamos equipos, respaldos, red y WiFi, y te entregamos una propuesta con valor en UF. Sin compromiso.
 > 👉 «DIAGNÓSTICO» por DM.
-> #DiagnósticoTI #PuntaArenas #Pymes #SoporteTI
+> #diagnósticoti #puntaarenas #pymes #soporteti
 
 ### Reels para dueños y gerentes
 
@@ -266,7 +266,7 @@ Todos parten con un gancho que le habla directo a quien paga las cuentas (plata,
 | 17,6–20 s | CTA «DIAGNÓSTICO» |
 
 > ¿Hiciste alguna vez la cuenta? 10 personas paradas por 2 horas = 20 horas pagadas sin trabajar 💸 Una caída cuesta más que un plan al mes. Escribe «DIAGNÓSTICO» y revisamos tu oficina sin costo.
-> #SoporteTI #PuntaArenas #Pymes
+> #soporteti #puntaarenas #pymes
 
 **R2 · "Tu sobrino no es tu área de TI."** (humor y venta, 20 s)
 
@@ -278,7 +278,7 @@ Todos parten con un gancho que le habla directo a quien paga las cuentas (plata,
 | 17,4–20 s | CTA «PLAN» |
 
 > Todos tenemos un sobrino que "sabe de computadores" 😅 Pero tu empresa necesita respuestas a estas 3 preguntas. Escribe «PLAN» y te recomendamos el justo para tus equipos.
-> #TI #Empresas #PuntaArenas
+> #ti #empresas #puntaarenas
 
 **R3 · "Si mañana te roban el notebook, ¿pierdes la empresa?"** (informativo, 21 s)
 
@@ -291,7 +291,7 @@ Todos parten con un gancho que le habla directo a quien paga las cuentas (plata,
 | 18,6–21 s | Guardar y CTA «DIAGNÓSTICO» |
 
 > La pregunta que ningún dueño quiere hacerse 😬 Aplica la regla 3-2-1 y prueba tus respaldos. Guárdalo y escribe «DIAGNÓSTICO»: los revisamos sin costo.
-> #Respaldos #Ciberseguridad #Pymes
+> #respaldos #ciberseguridad #pymes
 
 **R4 · "Tu área de TI completa por menos que un sueldo."** (venta, 21 s)
 
@@ -304,7 +304,7 @@ Todos parten con un gancho que le habla directo a quien paga las cuentas (plata,
 | 18,2–21 s | CTA «PLAN» |
 
 > Contratar a un informático o tener un equipo completo por 9,9 UF al mes 🤔 Haz la comparación. Escribe «PLAN» y te la armamos con tus números.
-> #OutsourcingTI #Empresas #PuntaArenas
+> #outsourcingti #empresas #puntaarenas
 
 Estos reels son los mejores candidatos para publicidad pagada: R1 y R4 con objetivo "Mensajes".
 
